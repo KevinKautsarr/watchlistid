@@ -3,6 +3,7 @@ import { Modal, View, StyleSheet, TouchableOpacity, Text, Platform } from 'react
 import { X, RotateCw } from 'lucide-react-native';
 import { Colors, Radius, Spacing, Shadow, FontSize, FontWeight } from '@/constants/theme';
 import { APP_URL } from '@/config';
+import { useLanguage } from '@/context/LanguageContext';
 
 import type { WebView as WebViewType, WebViewMessageEvent } from 'react-native-webview';
 
@@ -31,50 +32,86 @@ const CLOUDFLARE_SITE_KEY = process.env.EXPO_PUBLIC_CLOUDFLARE_SITE_KEY || '1x00
 // 'ios-bypass-token' — a security hole (see git history). Never reintroduce
 // a bypass; if Turnstile fails to load, show a retry UI instead.
 const BASE_URL = APP_URL;
-// How long to wait before offering a manual retry if Turnstile hasn't rendered.
+// How long to wait for the widget to appear before offering a manual retry.
 const CAPTCHA_LOAD_TIMEOUT_MS = 8000;
 
+type CaptchaPhase = 'loading' | 'ready' | 'error';
+
+/** Messages the widget page sends back (JSON strings, so WebView and iframe share one format). */
+type WidgetMessage =
+  | { type: 'rendered' }
+  | { type: 'token'; token: string }
+  | { type: 'error'; code: string };
+
+const parseWidgetMessage = (raw: unknown): WidgetMessage | null => {
+  if (typeof raw !== 'string') return null;
+  try {
+    const msg = JSON.parse(raw);
+    if (msg?.type === 'rendered') return msg;
+    if (msg?.type === 'token' && typeof msg.token === 'string' && msg.token) return msg;
+    if (msg?.type === 'error') return { type: 'error', code: String(msg.code ?? '') };
+  } catch {
+    // Not one of ours — ignore.
+  }
+  return null;
+};
+
 export default function CaptchaModal({ visible, onCancel, onVerify }: CaptchaModalProps) {
+  const { t } = useLanguage();
   const webViewRef = useRef<WebViewType>(null);
   const webIframeRef = useRef<HTMLIFrameElement>(null);
   const [captchaVerified, setCaptchaVerified] = useState(false);
-  const [showRetry, setShowRetry] = useState(false);
+  const [phase, setPhase] = useState<CaptchaPhase>('loading');
+  const [errorCode, setErrorCode] = useState<string | null>(null);
   const [reloadKey, setReloadKey] = useState(0);
 
-  const handleVerify = (token: string) => {
-    setCaptchaVerified(true);
-    onVerify(token);
+  const handleMessage = (raw: unknown) => {
+    const msg = parseWidgetMessage(raw);
+    if (!msg) return;
+    if (msg.type === 'rendered') {
+      setPhase(p => (p === 'loading' ? 'ready' : p));
+    } else if (msg.type === 'token') {
+      setCaptchaVerified(true);
+      onVerify(msg.token);
+    } else {
+      setErrorCode(msg.code || null);
+      setPhase('error');
+    }
   };
 
   const handleRetry = () => {
-    setShowRetry(false);
+    setErrorCode(null);
+    setPhase('loading');
     setReloadKey(k => k + 1);
   };
 
-  // If Turnstile hasn't verified within the timeout (e.g. it failed to render
-  // in a restricted WebView), offer a manual retry instead of silently
-  // bypassing verification.
+  // Only a widget that never rendered counts as a load failure. Once the
+  // checkbox is on screen the visitor may take as long as they like; real
+  // challenge failures arrive through Turnstile's error-callback instead.
   useEffect(() => {
-    if (!visible || captchaVerified) return;
-    setShowRetry(false);
-    const timeout = setTimeout(() => setShowRetry(true), CAPTCHA_LOAD_TIMEOUT_MS);
+    if (!visible || captchaVerified || phase !== 'loading') return;
+    const timeout = setTimeout(() => setPhase(p => (p === 'loading' ? 'error' : p)), CAPTCHA_LOAD_TIMEOUT_MS);
     return () => clearTimeout(timeout);
-  }, [visible, captchaVerified, reloadKey]);
+  }, [visible, captchaVerified, phase, reloadKey]);
 
   // Reset state when modal closes
   useEffect(() => {
     if (!visible) {
       setCaptchaVerified(false);
-      setShowRetry(false);
+      setPhase('loading');
+      setErrorCode(null);
     }
   }, [visible]);
 
+  // Explicit rendering lets the page report when the widget is on screen and
+  // why it failed (Turnstile error codes, e.g. 110200 = domain not allowed,
+  // 600010 = challenge failed). retry: 'never' hands failures to our retry UI
+  // rather than Turnstile silently looping behind it.
   const html = `
     <!DOCTYPE html>
     <html>
       <head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
         <style>
           body {
             display: flex;
@@ -85,48 +122,63 @@ export default function CaptchaModal({ visible, onCancel, onVerify }: CaptchaMod
             background-color: #202020;
           }
         </style>
-      </head>
-      <body>
-        <div class="cf-turnstile" 
-             data-sitekey="${CLOUDFLARE_SITE_KEY}" 
-             data-callback="onSuccess"
-             data-theme="dark">
-        </div>
         <script>
-          function onSuccess(token) {
+          function send(msg) {
+            var data = JSON.stringify(msg);
             if (window.ReactNativeWebView) {
-              window.ReactNativeWebView.postMessage(token);
+              window.ReactNativeWebView.postMessage(data);
             } else {
-              window.parent.postMessage(token, '*');
+              window.parent.postMessage(data, '*');
+            }
+          }
+          function onTurnstileLoad() {
+            try {
+              turnstile.render('#widget', {
+                sitekey: '${CLOUDFLARE_SITE_KEY}',
+                theme: 'dark',
+                retry: 'never',
+                callback: function (token) { send({ type: 'token', token: token }); },
+                'error-callback': function (code) { send({ type: 'error', code: code }); return true; },
+                'timeout-callback': function () { send({ type: 'error', code: 'timeout' }); },
+              });
+              send({ type: 'rendered' });
+            } catch (e) {
+              send({ type: 'error', code: 'render' });
             }
           }
         </script>
+        <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad" async defer onerror="send({ type: 'error', code: 'script' })"></script>
+      </head>
+      <body>
+        <div id="widget"></div>
       </body>
     </html>
   `;
 
-  // Listen for message on Web
+  // Listen for messages on Web
   React.useEffect(() => {
-    if (Platform.OS === 'web') {
-      const handleMessage = (event: MessageEvent) => {
-        // Only accept the token from our own captcha iframe — not arbitrary windows
-        if (event.source !== webIframeRef.current?.contentWindow) return;
-        if (event.data && typeof event.data === 'string' && event.data.length > 30) {
-          handleVerify(event.data);
-        }
-      };
-      window.addEventListener('message', handleMessage);
-      return () => window.removeEventListener('message', handleMessage);
-    }
+    if (Platform.OS !== 'web') return;
+    const onWindowMessage = (event: MessageEvent) => {
+      // Only accept messages from our own captcha iframe — not arbitrary windows
+      if (event.source !== webIframeRef.current?.contentWindow) return;
+      handleMessage(event.data);
+    };
+    window.addEventListener('message', onWindowMessage);
+    return () => window.removeEventListener('message', onWindowMessage);
   }, [onVerify]);
+
+  const failed = phase === 'error' && !captchaVerified;
+  // A widget that never rendered is a load problem; anything Turnstile
+  // reported after rendering is a failed check.
+  const failureText = errorCode && errorCode !== 'script' ? t('captchaFailed') : t('captchaLoadFailed');
 
   return (
     <Modal visible={visible} transparent animationType="fade">
       <View style={s.overlay}>
         <View style={s.container}>
           <View style={s.header}>
-            <Text role="heading" aria-level={2} style={s.title}>Verifikasi Keamanan</Text>
-            <TouchableOpacity onPress={onCancel} style={s.closeBtn}>
+            <Text role="heading" aria-level={2} style={s.title}>{t('captchaTitle')}</Text>
+            <TouchableOpacity onPress={onCancel} style={s.closeBtn} accessibilityRole="button" accessibilityLabel={t('close')}>
               <X size={20} color={Colors.text.secondary} />
             </TouchableOpacity>
           </View>
@@ -146,10 +198,7 @@ export default function CaptchaModal({ visible, onCancel, onVerify }: CaptchaMod
                 ref={webViewRef}
                 originWhitelist={['*']}
                 source={{ html, baseUrl: BASE_URL }}
-                onMessage={(event: WebViewMessageEvent) => {
-                  const token = event.nativeEvent.data;
-                  if (token) handleVerify(token);
-                }}
+                onMessage={(event: WebViewMessageEvent) => handleMessage(event.nativeEvent.data)}
                 javaScriptEnabled={true}
                 domStorageEnabled={true}
                 startInLoadingState={true}
@@ -162,20 +211,21 @@ export default function CaptchaModal({ visible, onCancel, onVerify }: CaptchaMod
               </View>
             )}
 
-            {showRetry && !captchaVerified && (
-              <View style={s.retryOverlay}>
-                <Text style={s.retryText}>Verifikasi gagal dimuat.</Text>
-                <TouchableOpacity onPress={handleRetry} style={s.retryBtn} accessibilityRole="button" accessibilityLabel="Coba lagi">
+            {failed && (
+              <View style={s.retryOverlay} accessibilityLiveRegion="polite" role="alert">
+                <Text style={s.retryText}>{failureText}</Text>
+                {!!errorCode && (
+                  <Text style={s.errorCode}>{t('captchaErrorCode')}: {errorCode}</Text>
+                )}
+                <TouchableOpacity onPress={handleRetry} style={s.retryBtn} accessibilityRole="button">
                   <RotateCw size={16} color={Colors.white} strokeWidth={2.5} />
-                  <Text style={s.retryBtnText}>Coba Lagi</Text>
+                  <Text style={s.retryBtnText}>{t('tryAgain')}</Text>
                 </TouchableOpacity>
               </View>
             )}
           </View>
 
-          <Text style={s.footerText}>
-            Kami menggunakan Cloudflare Turnstile untuk memastikan kamu bukan robot.
-          </Text>
+          <Text style={s.footerText}>{t('captchaFooter')}</Text>
         </View>
       </View>
     </Modal>
@@ -235,8 +285,15 @@ const s = StyleSheet.create({
     gap: Spacing.md,
   },
   retryText: {
-    color: Colors.text.secondary,
+    color: Colors.text.primary,
     fontSize: FontSize.sm,
+    lineHeight: 20,
+    textAlign: 'center',
+    paddingHorizontal: Spacing.xl,
+  },
+  errorCode: {
+    color: Colors.text.secondary,
+    fontSize: FontSize.xs,
   },
   retryBtn: {
     flexDirection: 'row',

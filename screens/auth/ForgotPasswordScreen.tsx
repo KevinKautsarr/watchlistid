@@ -33,6 +33,8 @@ import {
 } from "@/constants/theme";
 import { useLanguage } from "@/context/LanguageContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import CaptchaModal from "@/components/auth/CaptchaModal";
+import { mapAuthError } from "@/utils/authErrors";
 
 const LOGO_WEB = require("../../assets/images/icon.png");
 
@@ -56,6 +58,7 @@ export default function ForgotPasswordScreen() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [showCaptcha, setShowCaptcha] = useState(false);
 
   const reducedMotion = useReducedMotion();
 
@@ -110,6 +113,13 @@ export default function ForgotPasswordScreen() {
       return;
     }
 
+    // Supabase requires a captcha token on password recovery once captcha
+    // protection is on, so the request waits for Turnstile like sign-in does.
+    setShowCaptcha(true);
+  };
+
+  const onCaptchaVerified = async (captchaToken: string) => {
+    setShowCaptcha(false);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     setLoading(true);
 
@@ -123,12 +133,12 @@ export default function ForgotPasswordScreen() {
 
     const { error: err } = await supabase.auth.resetPasswordForEmail(
       email.trim().toLowerCase(),
-      { redirectTo: resetRedirect }
+      { redirectTo: resetRedirect, captchaToken }
     );
     setLoading(false);
 
     if (err) {
-      setError(err.message);
+      setError(mapAuthError(err));
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error);
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
@@ -421,6 +431,12 @@ export default function ForgotPasswordScreen() {
           )}
         </ScrollView>
       </KeyboardAvoidingView>
+
+      <CaptchaModal
+        visible={showCaptcha}
+        onVerify={onCaptchaVerified}
+        onCancel={() => setShowCaptcha(false)}
+      />
     </SafeAreaView>
   );
 }
