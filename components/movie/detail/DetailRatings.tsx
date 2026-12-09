@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Star, TrendingUp } from 'lucide-react-native';
 import { Colors, Radius, FontSize, FontWeight, IconSize } from '@/constants/theme';
 import StarRating from '@/components/common/StarRating';
+import { hasRating } from '@/components/common/RatingBadge';
 import { cursorPointer } from '@/utils/webStyles';
 
 interface DetailRatingsProps {
@@ -20,12 +21,18 @@ export const DetailRatings: React.FC<DetailRatingsProps> = ({ movie, userRating,
       <View style={[styles.ratingBlock, bp.isLarge && { paddingHorizontal: 0, borderBottomWidth: 0 }]}>
         <View style={styles.ratingCol}>
           <Text style={styles.ratingLabel} maxFontSizeMultiplier={1.3}>{t('tmdbRating')}</Text>
-          <View style={styles.scoreRow}>
-            <Star size={28} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
-            <Text style={styles.scoreVal} maxFontSizeMultiplier={1.3}>{movie.vote_average?.toFixed(1)}</Text>
-            <Text style={styles.scoreMax} maxFontSizeMultiplier={1.3}>/10</Text>
-          </View>
-          <Text style={styles.voteCount} maxFontSizeMultiplier={1.3}>{movie.vote_count?.toLocaleString()} {t('votes')}</Text>
+          {hasRating(movie.vote_average) ? (
+            <>
+              <View style={styles.scoreRow}>
+                <Star size={28} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
+                <Text style={styles.scoreVal} maxFontSizeMultiplier={1.3}>{movie.vote_average.toFixed(1)}</Text>
+                <Text style={styles.scoreMax} maxFontSizeMultiplier={1.3}>/10</Text>
+              </View>
+              <Text style={styles.voteCount} maxFontSizeMultiplier={1.3}>{movie.vote_count?.toLocaleString()} {t('votes')}</Text>
+            </>
+          ) : (
+            <Text style={styles.unrated} maxFontSizeMultiplier={1.3}>{t('notRated')}</Text>
+          )}
         </View>
         <View style={styles.vDivider} />
         <View style={styles.ratingCol}>
@@ -88,6 +95,7 @@ const styles = StyleSheet.create({
   scoreVal: { fontSize: FontSize.xxxl + 4, fontWeight: FontWeight.extrabold, color: Colors.white },
   scoreMax: { fontSize: FontSize.md, color: 'rgba(255,255,255,0.62)', marginBottom: 4 },
   voteCount: { fontSize: FontSize.sm, color: 'rgba(255,255,255,0.62)', marginTop: 4 },
+  unrated: { fontSize: FontSize.md, fontWeight: FontWeight.semibold, color: Colors.text.secondary, marginTop: 8 },
   vDivider: { width: 1, height: 60, backgroundColor: 'rgba(255,255,255,0.1)' },
   popScore: { fontSize: FontSize.xxl, fontWeight: FontWeight.extrabold, color: Colors.white },
   userRateScore: { fontSize: FontSize.md, color: Colors.primaryText, fontWeight: FontWeight.bold, marginTop: 4 },

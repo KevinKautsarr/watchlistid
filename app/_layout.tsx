@@ -197,7 +197,7 @@ const sidebarToggleStyle = {
 
 function RootLayoutNav() {
   const { session, isLoading, profileError } = useAuth();
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
   const segments = useSegments();
   const router = useRouter();
   const colorScheme = useColorScheme();
@@ -344,6 +344,8 @@ function RootLayoutNav() {
           <Pressable
             onPress={toggleSidebar}
             accessibilityRole="button"
+            accessibilityLabel={collapsed ? t('expandSidebar') : t('collapseSidebar')}
+            aria-expanded={!collapsed}
             style={({ hovered }: { hovered?: boolean; pressed?: boolean }) => [
               sidebarToggleStyle,
               {

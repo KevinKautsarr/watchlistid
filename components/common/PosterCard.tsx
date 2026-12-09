@@ -2,6 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import SafeImage from '@/components/common/SafeImage';
 import WebHitArea from '@/components/common/WebHitArea';
+import { hasRating } from '@/components/common/RatingBadge';
 import { Star, Bookmark, Check } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { Colors, Spacing, Radius, FontSize, FontWeight, Shadow, TMDB_IMAGE_SIZES } from '@/constants/theme';
@@ -149,10 +150,18 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
         {renderStatusControl()}
       </View>
       <View style={styles.infoRow}>
-        <Star size={12} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
-        <Text style={[styles.ratingText, textColorStyle]} maxFontSizeMultiplier={1.3}>
-          {movie.vote_average?.toFixed(1)}
-        </Text>
+        {hasRating(movie.vote_average) ? (
+          <>
+            <Star size={12} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
+            <Text style={[styles.ratingText, textColorStyle]} maxFontSizeMultiplier={1.3}>
+              {movie.vote_average.toFixed(1)}
+            </Text>
+          </>
+        ) : (
+          <Text style={[styles.ratingText, styles.unratedText, textColorOpacityStyle]} maxFontSizeMultiplier={1.3}>
+            {t('notRated')}
+          </Text>
+        )}
       </View>
       <Text style={[styles.meta, textColorOpacityStyle]} numberOfLines={1} maxFontSizeMultiplier={1.3}>
         {metaLine}
@@ -219,6 +228,10 @@ const styles = StyleSheet.create({
     fontSize: FontSize.md,
     fontWeight: FontWeight.bold,
     color: Colors.text.primary,
+  },
+  unratedText: {
+    fontWeight: FontWeight.medium,
+    color: Colors.text.secondary,
   },
   title: {
     fontSize: FontSize.base,

@@ -46,7 +46,9 @@ export const GenreRow: React.FC<GenreRowProps> = ({ genres, onPress, pad, t, car
               priority="low"
             />
             <LinearGradient 
-              colors={[Colors.overlay.light10, Colors.overlay.dark70]} 
+              // Even scrim: the label sits mid-card, so it needs darkening there too
+              // (a white-to-dark ramp left light posters like Comedy unreadable).
+              colors={[Colors.overlay.dark50, Colors.overlay.dark70]} 
               style={StyleSheet.absoluteFill} 
             />
             <Text style={styles.genreName} maxFontSizeMultiplier={1.3}>{t(g.nameKey)}</Text>
@@ -62,6 +64,9 @@ const styles = StyleSheet.create({
     fontSize: 14, 
     fontWeight: '900', 
     color: Colors.white, 
-    letterSpacing: 0.4 
+    letterSpacing: 0.4,
+    textShadowColor: Colors.overlay.dark60,
+    textShadowOffset: { width: 0, height: 1 },
+    textShadowRadius: 4,
   },
 });

@@ -6,6 +6,7 @@ import { Play, Bookmark, Plus, ChevronLeft, ChevronRight, Star } from 'lucide-re
 import { Colors, Radius, FontSize, FontWeight, TMDB_IMAGE_SIZES, IconSize } from '@/constants/theme';
 import { MediaItem } from '@/types';
 import { useLanguage } from '@/context/LanguageContext';
+import { hasRating } from '@/components/common/RatingBadge';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { textShadow, cursorPointer } from '@/utils/webStyles';
 
@@ -106,10 +107,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
           {cur ? ('title' in cur ? cur.title : 'name' in cur ? cur.name : '') : ''}
         </Text>
         <View style={s.heroMeta}>
-          <View style={s.ratingPill}>
-            <Star size={IconSize.xs} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
-            <Text style={s.ratingScore} maxFontSizeMultiplier={1.3}>{cur?.vote_average?.toFixed(1)}</Text>
-          </View>
+          {hasRating(cur?.vote_average) && (
+            <View style={s.ratingPill}>
+              <Star size={IconSize.xs} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
+              <Text style={s.ratingScore} maxFontSizeMultiplier={1.3}>{cur.vote_average.toFixed(1)}</Text>
+            </View>
+          )}
           <Text style={s.heroYear} maxFontSizeMultiplier={1.3}>
             {cur ? ('release_date' in cur ? cur.release_date : 'first_air_date' in cur ? cur.first_air_date : '')?.split('-')[0] : ''}
           </Text>

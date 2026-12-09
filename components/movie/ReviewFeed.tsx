@@ -123,7 +123,7 @@ const s = StyleSheet.create({
     borderRadius: Radius.full,
   },
   badgeText: {
-    color: Colors.accent,
+    color: Colors.primaryText,
     fontSize: FontSize.xs,
     fontWeight: FontWeight.bold,
   },

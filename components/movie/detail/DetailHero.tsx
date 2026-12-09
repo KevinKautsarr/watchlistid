@@ -15,7 +15,7 @@ interface DetailHeroProps {
 export const DetailHero: React.FC<DetailHeroProps> = ({ movie, userRating, bp, ageRating }) => {
   const renderTitleBlock = () => (
     <View style={[styles.titleBlock, bp.isLarge && { marginTop: 24, paddingHorizontal: 0 }]}>
-      <Text style={[styles.movieTitle, bp.isLarge && { fontSize: 36, lineHeight: 40 }]} maxFontSizeMultiplier={1.3}>{movie.title || movie.name}</Text>
+      <Text role="heading" aria-level={1} style={[styles.movieTitle,bp.isLarge && { fontSize: 36, lineHeight: 40 }]} maxFontSizeMultiplier={1.3}>{movie.title || movie.name}</Text>
       <View style={styles.metaRow}>
         <Text style={styles.metaText} maxFontSizeMultiplier={1.3}>{movie.release_date?.substring(0,4) || movie.first_air_date?.substring(0,4)}</Text>
         <View style={styles.agePill}><Text style={styles.agePillText} maxFontSizeMultiplier={1.3}>{ageRating}</Text></View>

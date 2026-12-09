@@ -212,7 +212,7 @@ export default function HomeScreen() {
     <>
       {bp.isMobile && (
         <View style={[s.header, { paddingTop: Math.max(insets.top, 20) }]}>
-          <Text style={s.logo} allowFontScaling={false}>
+          <Text role="heading" aria-level={1} style={s.logo} allowFontScaling={false}>
             WATCHLISTID
           </Text>
           <View style={s.headerRight}>
@@ -229,6 +229,7 @@ export default function HomeScreen() {
               style={[s.avatar, cursorPointer]}
               onPress={() => router.push("/(tabs)/profile")}
               accessibilityRole="button"
+              accessibilityLabel={t('tabProfile')}
             >
               <WebHitArea slop={4} />
               <Avatar uri={avatarUrl} name={username} size={36} />
@@ -267,7 +268,7 @@ export default function HomeScreen() {
       <View style={[s.body, { paddingHorizontal: PAD }]}>
         {bp.isLarge && (
           <View style={s.browseHeader}>
-            <Text style={s.browseTitle} maxFontSizeMultiplier={1.3}>
+            <Text role="heading" aria-level={1} style={s.browseTitle} maxFontSizeMultiplier={1.3}>
               {t("browse")}
             </Text>
             <Text style={s.browseSub} maxFontSizeMultiplier={1.3}>
