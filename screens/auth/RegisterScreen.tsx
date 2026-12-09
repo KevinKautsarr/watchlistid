@@ -1161,16 +1161,16 @@ const s = StyleSheet.create({
   },
 
   errorBox: {
-    backgroundColor: "rgba(220,53,69,0.12)",
+    backgroundColor: "rgba(255,122,107,0.12)",
     borderRadius: 12,
     padding: 14,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: "rgba(220,53,69,0.3)",
+    borderColor: "rgba(255,122,107,0.3)",
   },
   errorText: {
     fontSize: 13,
-    color: "#ff6b7a",
+    color: Colors.danger,
     fontWeight: "600",
     textAlign: "center",
   },

@@ -219,16 +219,16 @@ const s = StyleSheet.create({
     justifyContent: 'center',
   },
   errorBox: {
-    backgroundColor: 'rgba(220,53,69,0.08)',
+    backgroundColor: 'rgba(255,122,107,0.08)',
     borderRadius: Radius.md,
     padding: Spacing.md,
     marginBottom: Spacing.lg,
     borderWidth: 1,
-    borderColor: 'rgba(220,53,69,0.2)',
+    borderColor: 'rgba(255,122,107,0.2)',
   },
   errorText: {
     fontSize: FontSize.sm,
-    color: '#DC3545',
+    color: Colors.danger,
   },
   actions: {
     flexDirection: 'row',

@@ -77,7 +77,7 @@ export const MediaCard = React.memo(function MediaCard({
             width,
             height,
             boxShadow: (isHovered 
-              ? `0 12px 30px ${Colors.danger}66` // Red-ish glow on hover
+              ? `0 12px 30px ${Colors.primary}66` // Red-ish glow on hover
               : '0 8px 20px rgba(0,0,0,0.5)') as any,
           },
           cursorPointer

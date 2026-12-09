@@ -40,7 +40,7 @@ export const Colors = {
   secondary:   '#1E1218',  // surfaceElevated used as secondary bg
   success:     '#22C55E',
   warning:     '#F59E0B',
-  danger:      '#C71F37',  // brand red (errors/destructive states)
+  danger:      '#FF7A6B',  // Errors / destructive: coral, distinct from brand crimson, >=4.5:1 on dark surfaces
 
   // === TAB BAR ===
   tabBarBackground: '#0F080A',

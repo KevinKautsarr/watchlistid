@@ -91,7 +91,7 @@ const CATS: Record<string, CatConfig> = {
     label: "trendingMovies",
     subtitle: "catTrendingMoviesSub",
     Icon: Flame,
-    iconColor: Colors.danger,
+    iconColor: Colors.primaryText,
     fetchFn: getTrendingMovies,
   },
   "trending-tv": {
@@ -452,7 +452,7 @@ export default function SearchScreen() {
           disabled={loadingMore}
         >
           {loadingMore ? (
-            <ActivityIndicator size="small" color={Colors.danger} />
+            <ActivityIndicator size="small" color={Colors.primary} />
           ) : (
             <View style={styles.loadMoreContent}>
               <ChevronDown
@@ -896,7 +896,7 @@ const styles = StyleSheet.create({
   loadMoreTxt: {
     fontSize: FontSize.md,
     fontWeight: FontWeight.bold,
-    color: Colors.danger,
+    color: Colors.primaryText,
   },
   sectionLbl: {
     fontSize: FontSize.base,
@@ -918,7 +918,7 @@ const styles = StyleSheet.create({
   clearAllTxt: {
     fontSize: FontSize.sm,
     fontWeight: FontWeight.bold,
-    color: Colors.danger,
+    color: Colors.primaryText,
   },
   recentItemRow: {
     flexDirection: "row",

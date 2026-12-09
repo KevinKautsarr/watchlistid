@@ -142,7 +142,7 @@ export default function HomeScreen() {
         </Text>
         <TouchableOpacity
           style={{
-            backgroundColor: Colors.danger,
+            backgroundColor: Colors.primary,
             paddingHorizontal: 24,
             paddingVertical: 12,
             borderRadius: 99,
@@ -322,7 +322,7 @@ export default function HomeScreen() {
         type: "row",
         title: t("trendingMovies"),
         icon: Flame,
-        iconColor: Colors.danger,
+        iconColor: Colors.primaryText,
         data: trending,
         category: "trending-movies",
         mediaType: "movie",
@@ -373,7 +373,7 @@ export default function HomeScreen() {
         type: "row",
         title: t("recentlyViewed"),
         icon: Clock,
-        iconColor: Colors.danger,
+        iconColor: Colors.primaryText,
         data: recentMovies,
         mediaType: "movie",
       },
@@ -407,7 +407,7 @@ export default function HomeScreen() {
             paddingHorizontal: PAD,
           }}
         >
-          <UserPlus size={48} color={Colors.danger} />
+          <UserPlus size={48} color={Colors.primaryText} />
           <Text
             style={{
               color: Colors.white,
@@ -421,7 +421,7 @@ export default function HomeScreen() {
           <TouchableOpacity
             style={{
               marginTop: 20,
-              backgroundColor: Colors.danger,
+              backgroundColor: Colors.primary,
               paddingHorizontal: 24,
               paddingVertical: 12,
               borderRadius: 99,
@@ -538,8 +538,8 @@ export default function HomeScreen() {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={onRefresh}
-            tintColor={Colors.danger}
-            colors={[Colors.danger]}
+            tintColor={Colors.primary}
+            colors={[Colors.primary]}
           />
         }
         contentContainerStyle={[s.listContent, { maxWidth: contentWidth }]}
@@ -580,7 +580,7 @@ const s = StyleSheet.create({
   logo: {
     fontSize: FontSize.xl,
     fontWeight: "900",
-    color: Colors.danger,
+    color: Colors.primaryText,
     letterSpacing: 2,
   },
   avatar: {

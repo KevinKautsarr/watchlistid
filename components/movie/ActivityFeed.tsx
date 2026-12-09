@@ -33,7 +33,7 @@ const formatTime = (dateString: string, t: (k: any) => string) => {
 
 const getMediaTypeBadge = (mediaType?: string) => {
   if (mediaType === 'tv') return { label: '📺 Series', color: '#2196F3' };
-  return { label: '🎬 Film', color: Colors.danger };
+  return { label: '🎬 Film', color: Colors.primaryText };
 };
 
 // ─── Item Component ───────────────────────────────────────────────────────────
@@ -221,7 +221,7 @@ export default function ActivityFeed() {
   if (loadingActivityFeed && logs.length === 0) {
     return (
       <View style={s.center}>
-        <ActivityIndicator size="small" color={Colors.danger} />
+        <ActivityIndicator size="small" color={Colors.primary} />
       </View>
     );
   }
@@ -398,7 +398,7 @@ const s = StyleSheet.create({
   },
   exploreBtn: {
     marginTop: Spacing.xl,
-    backgroundColor: Colors.danger,
+    backgroundColor: Colors.primary,
     paddingHorizontal: 20,
     paddingVertical: 10,
     borderRadius: Radius.full,

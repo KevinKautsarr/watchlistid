@@ -64,7 +64,7 @@ const Toast: React.FC<ToastProps> = ({ visible, message, type = 'success', onHid
   if (!visible) return null;
 
   const Icon = type === 'success' ? CheckCircle2 : type === 'error' ? AlertTriangle : Info;
-  const iconColor = type === 'success' ? '#4CAF50' : type === 'error' ? '#F44336' : Colors.primary;
+  const iconColor = type === 'success' ? '#4CAF50' : type === 'error' ? Colors.danger : Colors.primary;
 
   return (
     // pointerEvents is 'box-none' here (not 'none') so the action button below

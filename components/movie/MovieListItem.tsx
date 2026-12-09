@@ -191,7 +191,7 @@ const styles = StyleSheet.create({
     position: 'absolute', 
     top: 0, 
     left: 0, 
-    backgroundColor: Colors.danger + 'F2', // 95% opacity
+    backgroundColor: Colors.primary + 'F2', // 95% opacity
     paddingHorizontal: 5, 
     paddingVertical: 2, 
     borderBottomRightRadius: Radius.sm,
