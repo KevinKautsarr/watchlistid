@@ -4,7 +4,6 @@ import { View, ActivityIndicator, StyleSheet } from "react-native";
 import * as Linking from "expo-linking";
 import { supabase } from "../../supabase";
 import { Colors } from "@/constants/theme";
-import { useLanguage } from "@/context/LanguageContext";
 
 /**
  * OAuth & Password Reset callback handler — supports PKCE and Implicit flows
@@ -13,103 +12,84 @@ import { useLanguage } from "@/context/LanguageContext";
 export default function AuthCallbackScreen() {
   const router = useRouter();
   const url = Linking.useURL();
-  const { language } = useLanguage();
 
   useEffect(() => {
     if (!url) return;
 
     const handleCallback = async () => {
-      try {
-        // Replace '#' with '?' so Linking.parse extracts hash parameters as queryParams
-        const cleanUrl = url.replace("#", "?");
-        const parsed = Linking.parse(cleanUrl);
-        const { queryParams } = parsed;
+      // Replace '#' with '?' so Linking.parse extracts hash parameters as queryParams
+      const parsed = Linking.parse(url.replace("#", "?"));
+      const queryParams = parsed.queryParams ?? {};
+      const first = (v: unknown) => (Array.isArray(v) ? v[0] : v) as string | undefined;
 
-        // 1. Capture error states (e.g. invalid or expired email links)
-        if (queryParams?.error) {
-          const errorMsg = queryParams.error_description || queryParams.error;
-          let displayError = Array.isArray(errorMsg) ? (errorMsg[0] as string) : (errorMsg as string) || "";
-          if (displayError) {
-            if (
-              displayError.includes("expired") ||
-              displayError.includes("invalid") ||
-              displayError.includes("verify")
-            ) {
-              displayError =
-                language === "id"
-                  ? "Tautan pemulihan sandi sudah kedaluwarsa atau tidak valid."
-                  : "The password recovery link has expired or is invalid.";
-            }
-          }
-          router.replace(
-            `/auth/forgot?error=${encodeURIComponent(displayError)}`
-          );
+      const type = first(queryParams.type);
+      const isRecovery = type === "recovery" || url.includes("recovery");
+
+      // A link that failed (expired, already used, wrong browser). Recovery
+      // failures go back to the reset request; everything else — sign-up
+      // confirmation, OAuth — goes to sign-in with an explanation.
+      const leaveWithNotice = (notice: "linkExpired" | "emailConfirmed") => {
+        if (isRecovery) {
+          router.replace("/auth/forgot?notice=linkExpired");
+        } else {
+          router.replace(`/auth/login?notice=${notice}`);
+        }
+      };
+
+      const goToApp = () => router.replace(isRecovery ? "/auth/reset-password" : "/(tabs)");
+
+      try {
+        // 1. Supabase put an error in the link (e.g. otp_expired)
+        if (first(queryParams.error) || first(queryParams.error_code)) {
+          leaveWithNotice("linkExpired");
           return;
         }
 
-        const code = queryParams?.code as string;
-        const accessToken = queryParams?.access_token as string;
-        const refreshToken = queryParams?.refresh_token as string;
-        const type = queryParams?.type as string;
-
-        // 2. PKCE flow code exchange (Web & Native code capture)
-        if (code) {
-          const {
-            data: { session },
-            error,
-          } = await supabase.auth.exchangeCodeForSession(code);
-
-          if (error) {
-            console.error("PKCE Code exchange error:", error.message);
-            router.replace(
-              `/auth/forgot?error=${encodeURIComponent(error.message)}`
-            );
-            return;
-          }
-
-          if (session) {
-            // Check if this was a password recovery flow
-            if (type === "recovery" || url.includes("recovery")) {
-              router.replace("/auth/reset-password");
-            } else {
-              router.replace("/(tabs)");
-            }
-            return;
-          }
+        // 2. On web, supabase-js (detectSessionInUrl + PKCE) already exchanged
+        //    the ?code= while initialising. getSession() waits for that, so
+        //    check it first — exchanging the same code twice always fails.
+        const { data: { session: existing } } = await supabase.auth.getSession();
+        if (existing) {
+          goToApp();
+          return;
         }
 
-        // 3. Implicit Flow session exchange (hash fragment tokens)
+        const code = first(queryParams.code);
+        const accessToken = first(queryParams.access_token);
+        const refreshToken = first(queryParams.refresh_token);
+
+        // 3. PKCE code exchange (native, where detectSessionInUrl is off)
+        if (code) {
+          const { data: { session }, error } = await supabase.auth.exchangeCodeForSession(code);
+          if (session && !error) {
+            goToApp();
+            return;
+          }
+          console.warn("PKCE code exchange failed:", error?.message);
+          // Supabase only issues a code after verifying the email link, so a
+          // failed exchange (usually: link opened in another browser, which
+          // lacks the PKCE verifier) still means the address is confirmed.
+          leaveWithNotice(isRecovery ? "linkExpired" : "emailConfirmed");
+          return;
+        }
+
+        // 4. Implicit flow (hash fragment tokens)
         if (accessToken) {
           const { error } = await supabase.auth.setSession({
             access_token: accessToken,
             refresh_token: refreshToken || "",
           });
-
           if (error) {
-            console.error("Implicit callback session error:", error.message);
-            router.replace(
-              `/auth/forgot?error=${encodeURIComponent(error.message)}`
-            );
+            console.warn("Implicit callback session error:", error.message);
+            leaveWithNotice("linkExpired");
             return;
           }
-
-          if (type === "recovery" || url.includes("recovery")) {
-            router.replace("/auth/reset-password");
-          } else {
-            router.replace("/(tabs)");
-          }
+          goToApp();
           return;
         }
 
-        // 4. Fallback: check existing session
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
-        if (session) {
-          router.replace("/(tabs)");
-        } else {
-          router.replace("/auth/login");
-        }
+        // 5. Nothing usable in the link
+        router.replace("/auth/login");
       } catch (err: any) {
         console.error("Auth callback exception:", err);
         router.replace("/auth/login");
@@ -117,7 +97,7 @@ export default function AuthCallbackScreen() {
     };
 
     handleCallback();
-  }, [url, router, language]);
+  }, [url, router]);
 
   return (
     <View style={s.container}>

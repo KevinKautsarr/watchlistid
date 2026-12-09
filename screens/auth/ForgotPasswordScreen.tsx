@@ -17,7 +17,7 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "expo-image";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import * as Haptics from "expo-haptics";
 import { Mail, ArrowLeft, Send, Sparkles } from "lucide-react-native";
 
@@ -41,6 +41,12 @@ const LOGO_WEB = require("../../assets/images/icon.png");
 export default function ForgotPasswordScreen() {
   const router = useRouter();
   const { language, t } = useLanguage();
+  // ?notice= set by the auth callback after an email link
+  const { notice: noticeKey } = useLocalSearchParams<{ notice?: string }>();
+  const notice =
+    noticeKey === "emailConfirmed" ? t("authNoticeEmailConfirmed")
+    : noticeKey === "linkExpired" ? t("authNoticeLinkExpired")
+    : null;
 
   // Dynamic dimension tracking for absolute web responsiveness
   const [dims, setDims] = useState(() => Dimensions.get("window"));
@@ -216,6 +222,15 @@ export default function ForgotPasswordScreen() {
           >
             {t("forgotPasswordDesc")}
           </Text>
+
+          {/* Notice from an email link (see app/auth/callback.tsx) */}
+          {notice && (
+            <View style={s.noticeBox} accessibilityLiveRegion="polite">
+              <Text style={s.noticeText} maxFontSizeMultiplier={1.3}>
+                {notice}
+              </Text>
+            </View>
+          )}
 
           {/* Email input with animated border */}
           <View style={s.inputWrapper}>
@@ -684,6 +699,21 @@ const s = StyleSheet.create({
     fontWeight: "500",
   },
 
+  noticeBox: {
+    backgroundColor: "rgba(255,255,255,0.06)",
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.14)",
+  },
+  noticeText: {
+    fontSize: 13,
+    lineHeight: 19,
+    color: Colors.text.primary,
+    fontWeight: "600",
+    textAlign: "center",
+  },
   errorBox: {
     backgroundColor: "rgba(255,122,107,0.12)",
     borderRadius: 12,

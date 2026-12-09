@@ -2,7 +2,7 @@ import EmptyStateIcon from "@/components/common/EmptyStateIcon";
 import * as Haptics from "expo-haptics";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { Eye, EyeOff, Lock, LogIn, Mail, Sparkles } from "lucide-react-native";
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -41,6 +41,12 @@ export default function LoginScreen() {
   const router = useRouter();
   const { signIn, signInWithGoogle } = useAuth();
   const { language, t } = useLanguage();
+  // ?notice= set by the auth callback after an email link
+  const { notice: noticeKey } = useLocalSearchParams<{ notice?: string }>();
+  const notice =
+    noticeKey === "emailConfirmed" ? t("authNoticeEmailConfirmed")
+    : noticeKey === "linkExpired" ? t("authNoticeLinkExpired")
+    : null;
 
   // Dynamic dimension tracking for absolute web responsiveness
   const [dims, setDims] = useState(() => Dimensions.get("window"));
@@ -213,6 +219,15 @@ export default function LoginScreen() {
           ? "Masuk ke Akun Anda"
           : "Sign In to Your Account"}
       </Text>
+
+      {/* Notice from an email link (see app/auth/callback.tsx) */}
+      {notice && (
+        <View style={s.noticeBox} accessibilityLiveRegion="polite">
+          <Text style={s.noticeText} maxFontSizeMultiplier={1.3}>
+            {notice}
+          </Text>
+        </View>
+      )}
 
       {/* Email input with animated border */}
       <View style={s.inputWrapper}>
@@ -803,6 +818,21 @@ const s = StyleSheet.create({
     fontWeight: "600",
   },
 
+  noticeBox: {
+    backgroundColor: "rgba(255,255,255,0.06)",
+    borderRadius: 12,
+    padding: 14,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.14)",
+  },
+  noticeText: {
+    fontSize: 13,
+    lineHeight: 19,
+    color: Colors.text.primary,
+    fontWeight: "600",
+    textAlign: "center",
+  },
   errorBox: {
     backgroundColor: "rgba(255,122,107,0.12)",
     borderRadius: 12,
