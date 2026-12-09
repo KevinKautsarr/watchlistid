@@ -2,9 +2,13 @@ import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import SafeImage from '@/components/common/SafeImage';
 import { Star, Bookmark, Check } from 'lucide-react-native';
+import * as Haptics from 'expo-haptics';
 import { Colors, Spacing, Radius, FontSize, FontWeight, Shadow, TMDB_IMAGE_SIZES } from '@/constants/theme';
 import { MediaItem } from '@/types';
 import { useWatchlist } from '@/context/WatchlistContext';
+import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
+import { useLoginPrompt } from '@/hooks/useLoginPrompt';
 
 interface PosterCardProps {
   movie:       MediaItem;
@@ -25,8 +29,32 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
   textColor,
   onPress 
 }) => {
-  const { getMovieStatus } = useWatchlist();
+  const { getMovieStatus, addToWatchlist, removeFromWatchlist } = useWatchlist();
+  const { user } = useAuth();
+  const { t } = useLanguage();
+  const { showLoginPrompt } = useLoginPrompt();
   const status = getMovieStatus(movie.id);
+
+  const isMovie = 'title' in movie;
+  const mediaType: 'movie' | 'tv' = movie.media_type ?? (isMovie ? 'movie' : 'tv');
+  const displayTitle = (isMovie ? movie.title : movie.name) || '';
+  const year = (isMovie ? movie.release_date : movie.first_air_date)?.split('-')[0];
+  const typeLabel = (mediaType === 'movie' ? t('mediaTypeFilm') : t('mediaTypeSeries')).toUpperCase();
+  const metaLine = year ? `${typeLabel} · ${year}` : typeLabel;
+
+  const toggleWatchlist = React.useCallback(() => {
+    if (!user) {
+      showLoginPrompt();
+      return;
+    }
+    if (status === 'plan_to_watch') {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning);
+      removeFromWatchlist(movie.id);
+    } else {
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+      addToWatchlist({ ...movie, media_type: mediaType } as MediaItem);
+    }
+  }, [user, status, movie, mediaType, addToWatchlist, removeFromWatchlist, showLoginPrompt]);
 
   const containerStyle = React.useMemo(() => [
     styles.container, 
@@ -37,30 +65,58 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
   const textColorStyle = React.useMemo(() => (textColor ? { color: textColor } : {}), [textColor]);
   const textColorOpacityStyle = React.useMemo(() => (textColor ? { color: textColor, opacity: 0.7 } : {}), [textColor]);
 
-  const renderStatusBadge = () => {
-    if (status === 'not_added') return null;
+  const STATUS_LABEL: Record<string, string> = {
+    plan_to_watch: t('inWatchlist'),
+    watched: t('watched'),
+    reviewed: t('reviewed'),
+  };
 
-    let bgColor: string = Colors.infoDeep;
-    let IconComponent: any = Bookmark;
-    let fill: string = Colors.white;
-
-    if (status === 'watched') {
-      bgColor = Colors.primaryDark;
-      IconComponent = Check;
-      fill = 'none';
-    } else if (status === 'reviewed') {
-      bgColor = Colors.warning;
-      IconComponent = Star;
+  // Top-right control: a one-tap save button until the title is saved or watched.
+  const renderStatusControl = () => {
+    if (status === 'not_added' || status === 'plan_to_watch') {
+      const saved = status === 'plan_to_watch';
+      return (
+        <TouchableOpacity
+          onPress={toggleWatchlist}
+          activeOpacity={0.7}
+          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          style={[styles.statusBadge, saved ? styles.saveBtnActive : styles.saveBtn]}
+          accessibilityRole="button"
+          accessibilityLabel={`${saved ? t('removeFromWatchlistLabel') : t('addToWatchlist')}: ${displayTitle}`}
+        >
+          <Bookmark
+            size={13}
+            color={Colors.white}
+            fill={saved ? Colors.white : 'none'}
+            strokeWidth={2}
+          />
+        </TouchableOpacity>
+      );
     }
 
+    // watched / reviewed: informational only, so a stray tap can't undo history.
+    const reviewed = status === 'reviewed';
     return (
-      <View style={[styles.statusBadge, { backgroundColor: bgColor }]}>
-        <IconComponent 
-          size={13} 
-          color={Colors.white} 
-          fill={fill === 'none' ? undefined : fill} 
-          strokeWidth={status === 'watched' ? 3 : 2} 
-        />
+      <View
+        style={[styles.statusBadge, { backgroundColor: reviewed ? Colors.warning : Colors.primaryDark }]}
+        accessibilityElementsHidden
+      >
+        {reviewed ? (
+          <Star size={13} color={Colors.white} fill={Colors.white} strokeWidth={2} />
+        ) : (
+          <Check size={13} color={Colors.white} strokeWidth={3} />
+        )}
+      </View>
+    );
+  };
+
+  const renderStatusChip = () => {
+    if (status === 'not_added') return null;
+    return (
+      <View style={styles.statusChip} pointerEvents="none">
+        <Text style={styles.statusChipText} numberOfLines={1} maxFontSizeMultiplier={1.2}>
+          {STATUS_LABEL[status]}
+        </Text>
       </View>
     );
   };
@@ -87,7 +143,8 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
             <Text style={styles.rankText} maxFontSizeMultiplier={1.3}>{rank}</Text>
           </View>
         )}
-        {renderStatusBadge()}
+        {renderStatusChip()}
+        {renderStatusControl()}
       </View>
       <View style={styles.infoRow}>
         <Star size={12} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
@@ -95,11 +152,11 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
           {movie.vote_average?.toFixed(1)}
         </Text>
       </View>
-      <Text style={[styles.title, textColorStyle]} numberOfLines={2} maxFontSizeMultiplier={1.3}>
-        {('title' in movie) ? movie.title : movie.name}
+      <Text style={[styles.meta, textColorOpacityStyle]} numberOfLines={1} maxFontSizeMultiplier={1.3}>
+        {metaLine}
       </Text>
-      <Text style={[styles.year, textColorOpacityStyle]} maxFontSizeMultiplier={1.3}>
-        {('release_date' in movie) ? movie.release_date?.split('-')[0] : movie.first_air_date?.split('-')[0]}
+      <Text style={[styles.title, textColorStyle]} numberOfLines={2} maxFontSizeMultiplier={1.3}>
+        {displayTitle}
       </Text>
     </TouchableOpacity>
   );
@@ -165,14 +222,38 @@ const styles = StyleSheet.create({
     fontSize: FontSize.base,
     fontWeight: FontWeight.bold,
     color: Colors.text.primary,
-    marginTop: Spacing.xs,
+    marginTop: 2,
     lineHeight: 18,
   },
-  year: {
+  meta: {
     fontSize: FontSize.xs,
-    color: Colors.text.soft,
-    fontWeight: '500',
-    marginTop: 2,
+    color: Colors.text.secondary,
+    fontWeight: FontWeight.semibold,
+    letterSpacing: 0.6,
+    marginTop: Spacing.xs,
+  },
+  saveBtn: {
+    backgroundColor: Colors.overlay.dark60,
+    borderWidth: 1,
+    borderColor: Colors.overlay.light30,
+  },
+  saveBtnActive: {
+    backgroundColor: Colors.infoDeep,
+  },
+  statusChip: {
+    position: 'absolute',
+    left: 6,
+    bottom: 6,
+    maxWidth: '80%',
+    backgroundColor: Colors.overlay.dark85,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+    borderRadius: Radius.sm,
+  },
+  statusChipText: {
+    color: Colors.white,
+    fontSize: FontSize.xs,
+    fontWeight: FontWeight.bold,
   },
 });
 

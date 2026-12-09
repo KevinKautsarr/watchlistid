@@ -114,6 +114,11 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
             {cur ? ('release_date' in cur ? cur.release_date : 'first_air_date' in cur ? cur.first_air_date : '')?.split('-')[0] : ''}
           </Text>
         </View>
+        {!!cur?.overview && height >= 380 && (
+          <Text style={s.heroOverview} numberOfLines={2} maxFontSizeMultiplier={1.3}>
+            {cur.overview}
+          </Text>
+        )}
         <View style={s.heroButtons}>
           <TouchableOpacity 
             style={[s.playBtn, cursorPointer]} 
@@ -163,7 +168,12 @@ const s = StyleSheet.create({
     letterSpacing: -0.5, lineHeight: 42, marginBottom: 8, textAlign: 'center',
     ...textShadow(Colors.overlay.dark, 0, 2, 12),
   },
-  heroMeta: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 16 },
+  heroMeta: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
+  heroOverview: {
+    fontSize: FontSize.sm, lineHeight: 20, color: Colors.overlay.light85, textAlign: 'center',
+    maxWidth: 560, marginBottom: 16,
+    ...textShadow(Colors.overlay.dark, 0, 1, 8),
+  },
   ratingPill: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: 'rgba(245,197,24,0.18)', borderRadius: Radius.full, paddingHorizontal: 8, paddingVertical: 3 },
   ratingScore: { fontSize: FontSize.md, fontWeight: FontWeight.bold, color: Colors.ratingGold },
   heroYear: { fontSize: FontSize.sm, color: Colors.text.secondary },
