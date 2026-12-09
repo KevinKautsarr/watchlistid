@@ -50,7 +50,7 @@ const PersonDetailScreen: React.FC = (): React.JSX.Element => {
     <SafeAreaView style={styles.root} edges={['top']}>
       <StatusBar barStyle="light-content" />
       
-      <TouchableOpacity 
+      <TouchableOpacity hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }} 
         style={styles.backBtn} 
         onPress={() => {
           Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);

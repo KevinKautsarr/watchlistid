@@ -215,7 +215,7 @@ export default function HomeScreen() {
             WATCHLISTID
           </Text>
           <View style={s.headerRight}>
-            <TouchableOpacity
+            <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
               onPress={() => router.push("/search-users")}
               accessibilityRole="button"
               accessibilityLabel="Cari teman"
@@ -223,7 +223,7 @@ export default function HomeScreen() {
             >
               <UserPlus size={20} color={Colors.white} />
             </TouchableOpacity>
-            <TouchableOpacity
+            <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
               style={[s.avatar, cursorPointer]}
               onPress={() => router.push("/(tabs)/profile")}
               accessibilityRole="button"

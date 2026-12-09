@@ -90,7 +90,7 @@ export default function UserSearchScreen() {
     <SafeAreaView style={s.root}>
       {/* Header */}
       <View style={s.header}>
-        <TouchableOpacity 
+        <TouchableOpacity hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }} 
           onPress={() => router.back()}
           style={s.backBtn}
         >

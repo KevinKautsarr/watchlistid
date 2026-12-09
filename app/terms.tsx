@@ -40,7 +40,7 @@ export default function TermsScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} style={s.safeArea}>
         <View style={s.header}>
-          <TouchableOpacity style={s.backBtn} onPress={() => router.back()}>
+          <TouchableOpacity hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }} style={s.backBtn} onPress={() => router.back()}>
             <ChevronLeft size={28} color={Colors.white} />
           </TouchableOpacity>
           <Text role="heading" aria-level={1} style={s.headerTitle}>Terms of Service</Text>

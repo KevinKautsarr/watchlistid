@@ -155,13 +155,13 @@ const NotificationScreen: React.FC = () => {
       
       {/* ── HEADER ── */}
       <View style={[s.header, { paddingTop: insets.top + 8 }]}>
-        <TouchableOpacity style={[s.headerBtn, cursorPointer]} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back">
+        <TouchableOpacity hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }} style={[s.headerBtn, cursorPointer]} onPress={() => router.back()} accessibilityRole="button" accessibilityLabel="Go back">
           <ChevronLeft size={IconSize.lg} color={Colors.white} strokeWidth={2.5} />
         </TouchableOpacity>
         
         <Text role="heading" aria-level={1} style={s.headerTitle} maxFontSizeMultiplier={1.3}>{t('notifications')}</Text>
         
-        <TouchableOpacity style={[s.headerBtn, cursorPointer]} onPress={handleMarkAllRead} accessibilityRole="button" accessibilityLabel="Clear all notifications">
+        <TouchableOpacity hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }} style={[s.headerBtn, cursorPointer]} onPress={handleMarkAllRead} accessibilityRole="button" accessibilityLabel="Clear all notifications">
           <Trash2 size={IconSize.md} color={Colors.primaryText} strokeWidth={2} />
         </TouchableOpacity>
       </View>

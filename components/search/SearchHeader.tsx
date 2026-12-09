@@ -95,7 +95,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
         {isLoading ? (
           <ActivityIndicator size="small" color={Colors.primaryText} />
         ) : searchText.length > 0 ? (
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 9, bottom: 9, left: 9, right: 9 }}
             style={styles.clearBtn}
             onPress={() => setSearchText('')}
           >

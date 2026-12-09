@@ -44,13 +44,13 @@ const ProfileActions: React.FC<ProfileActionsProps> = ({
   if (isOwner) {
     return (
       <View style={styles.actionRow}>
-        <Pressable style={({ pressed }) => [styles.secondaryBtn, pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] }]} onPress={onEditPress} accessibilityRole="button" accessibilityLabel="Edit profile">
+        <Pressable hitSlop={{ top: 1, bottom: 1, left: 0, right: 0 }} style={({ pressed }) => [styles.secondaryBtn, pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] }]} onPress={onEditPress} accessibilityRole="button" accessibilityLabel="Edit profile">
           <View style={styles.btnContent}>
             <Edit3 size={16} color={Colors.white} />
             <Text style={styles.secondaryBtnText} maxFontSizeMultiplier={1.3}>{t('editProfile')}</Text>
           </View>
         </Pressable>
-        <Pressable style={({ pressed }) => [styles.shareButton, pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] }]} onPress={handleShareProfile} accessibilityRole="button" accessibilityLabel="Bagikan profil">
+        <Pressable hitSlop={{ top: 1, bottom: 1, left: 0, right: 0 }} style={({ pressed }) => [styles.shareButton, pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] }]} onPress={handleShareProfile} accessibilityRole="button" accessibilityLabel="Bagikan profil">
           <View style={styles.btnContent}>
             {copied ? <Check size={16} color={Colors.accent} /> : <Share2 size={16} color={Colors.accent} />}
             <Text style={styles.shareText} maxFontSizeMultiplier={1.3}>{copied ? t('linkCopied') : t('share')}</Text>
@@ -62,7 +62,7 @@ const ProfileActions: React.FC<ProfileActionsProps> = ({
 
   return (
     <View style={styles.actionRow}>
-      <Pressable 
+      <Pressable hitSlop={{ top: 1, bottom: 1, left: 0, right: 0 }} 
         style={({ pressed }) => [styles.primaryBtn, isFollowing && styles.followingBtn, pressed && !isFollowLoading && { opacity: 0.8, transform: [{ scale: 0.98 }] }]} 
         onPress={onFollowPress}
         disabled={isFollowLoading}
@@ -87,7 +87,7 @@ const ProfileActions: React.FC<ProfileActionsProps> = ({
           </View>
         )}
       </Pressable>
-      <Pressable style={({ pressed }) => [styles.shareButton, pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] }]} onPress={handleShareProfile} accessibilityRole="button" accessibilityLabel="Bagikan profil">
+      <Pressable hitSlop={{ top: 1, bottom: 1, left: 0, right: 0 }} style={({ pressed }) => [styles.shareButton, pressed && { opacity: 0.8, transform: [{ scale: 0.98 }] }]} onPress={handleShareProfile} accessibilityRole="button" accessibilityLabel="Bagikan profil">
         <View style={styles.btnContent}>
           {copied ? <Check size={16} color={Colors.accent} /> : <Share2 size={16} color={Colors.accent} />}
           <Text style={styles.shareText} maxFontSizeMultiplier={1.3}>{copied ? t('linkCopied') : t('share')}</Text>

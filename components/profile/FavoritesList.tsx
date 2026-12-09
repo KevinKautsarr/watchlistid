@@ -104,7 +104,7 @@ function FavPoster({
               Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
               onRemove(item.movie_id);
             }}
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            hitSlop={{ top: 11, bottom: 11, left: 11, right: 11 }}
           >
             <X size={12} color={Colors.white} strokeWidth={3} />
           </TouchableOpacity>

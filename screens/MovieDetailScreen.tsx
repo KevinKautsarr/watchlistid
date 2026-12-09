@@ -552,14 +552,14 @@ export default function MovieDetailScreen() {
         <View style={styles.bottomSpacer} />
       </Animated.ScrollView>
 
-      <TouchableOpacity 
+      <TouchableOpacity hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }} 
         style={[styles.backBtn, { top: insets.top + 10 }, cursorPointer]} 
         onPress={() => { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light); navigation.goBack(); }}
       >
         <ChevronLeft size={IconSize.md} color={Colors.white} strokeWidth={2.5} />
       </TouchableOpacity>
 
-      <TouchableOpacity 
+      <TouchableOpacity hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }} 
         style={[styles.shareBtn, { top: insets.top + 10 }, cursorPointer]} 
         onPress={handleShare}
       >

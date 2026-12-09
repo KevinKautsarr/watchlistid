@@ -124,7 +124,7 @@ const MovieListItem: React.FC<MovieListItemProps> = React.memo(({
           {showWatched ? (
             <>
               {status !== 'reviewed' && (
-                <TouchableOpacity 
+                <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} 
                   style={[
                     styles.actionBtn, 
                     status === 'watched' ? styles.reviewBtn : (watched ? styles.watchedBtn : styles.unwatchedBtn), 
@@ -144,7 +144,7 @@ const MovieListItem: React.FC<MovieListItemProps> = React.memo(({
                   )}
                 </TouchableOpacity>
               )}
-              <TouchableOpacity 
+              <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} 
                 style={[styles.deleteBtn, cursorPointer]}
                 activeOpacity={0.75}
                 onPress={onRemove}
@@ -155,7 +155,7 @@ const MovieListItem: React.FC<MovieListItemProps> = React.memo(({
               </TouchableOpacity>
             </>
           ) : (
-            <TouchableOpacity 
+            <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} 
               style={[styles.wlCircle, inWatchlist && styles.wlCircleActive, cursorPointer]}
               activeOpacity={0.75}
               onPress={onAdd}

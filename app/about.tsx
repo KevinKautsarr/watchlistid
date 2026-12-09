@@ -37,7 +37,7 @@ export default function AboutScreen() {
       <Stack.Screen options={{ headerShown: false }} />
       <SafeAreaView edges={['top']} style={s.safeArea}>
         <View style={s.header}>
-          <TouchableOpacity 
+          <TouchableOpacity hitSlop={{ top: 2, bottom: 2, left: 2, right: 2 }} 
             style={s.backBtn} 
             onPress={() => router.back()}
             activeOpacity={0.7}

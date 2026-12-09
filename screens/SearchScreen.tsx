@@ -488,7 +488,7 @@ export default function SearchScreen() {
               ]}
             >
               <View style={styles.catHeader}>
-                <TouchableOpacity
+                <TouchableOpacity hitSlop={{ top: 3, bottom: 3, left: 3, right: 3 }}
                   style={styles.backBtn}
                   onPress={() => setActiveCat(null)}
                 >
@@ -536,7 +536,7 @@ export default function SearchScreen() {
               {isLoading ? (
                 <ActivityIndicator size="small" color={Colors.primaryText} />
               ) : searchText.length > 0 ? (
-                <TouchableOpacity
+                <TouchableOpacity hitSlop={{ top: 9, bottom: 9, left: 9, right: 9 }}
                   style={styles.clearBtn}
                   onPress={() => setSearchText("")}
                 >
@@ -620,7 +620,7 @@ export default function SearchScreen() {
                               <Clock size={IconSize.sm} color={Colors.primaryText} />
                               <Text style={styles.recentTxt}>{txt}</Text>
                             </Pressable>
-                            <TouchableOpacity
+                            <TouchableOpacity hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
                               style={styles.deleteRecentItemBtn}
                               onPress={() => deleteRecentSearch(txt)}
                             >
