@@ -6,6 +6,7 @@ import { supabase, typedFrom } from '@/supabase';
 import { Session, User, AuthError } from '@supabase/supabase-js';
 import { mapAuthError } from '@/utils/authErrors';
 import { getAuthRedirectUrl } from '@/utils/authRedirect';
+import { markPendingAuthFlow, takePendingAuthFlow } from '@/utils/authFlow';
 import { FetchState } from '@/types';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { safeClearCorruptStorage, clearStaleSupabaseSession } from '@/utils/storage';
@@ -201,6 +202,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       // WebBrowser.openAuthSessionAsync is for native apps only.
       // iOS Safari blocks popups from TouchableOpacity events, so we must
       // redirect the current window instead.
+      // Lets /auth/callback word a cancelled or failed return as a sign-in
+      // problem rather than an email-link problem.
+      await markPendingAuthFlow('oauth');
+
       if (Platform.OS === 'web') {
         const { error } = await supabase.auth.signInWithOAuth({
           provider: 'google',
@@ -226,16 +231,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
       if (data?.url) {
         const result = await WebBrowser.openAuthSessionAsync(data.url, REDIRECT_URL);
-        
+        // Native handles the return here, so the marker is no longer needed.
+        await takePendingAuthFlow();
+
         if (result.type === 'success' && result.url) {
-          // Robust token extraction (handles both ?query and #fragment)
+          // Robust extraction (handles both ?query and #fragment)
           const url = result.url.replace('#', '?');
           const { queryParams } = Linking.parse(url);
-          
+
+          const code = queryParams?.code as string | undefined;
           const accessToken = queryParams?.access_token as string;
           const refreshToken = queryParams?.refresh_token as string;
-          
-          if (accessToken) {
+          const oauthError = (queryParams?.error_description || queryParams?.error) as string | undefined;
+
+          if (oauthError) throw new Error(oauthError);
+
+          // flowType is 'pkce', so Google returns ?code= — exchange it for a
+          // session. (Reading only access_token left native sign-in sessionless.)
+          if (code) {
+            const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code);
+            // The deep link may also reach /auth/callback and exchange first;
+            // a session existing now still means sign-in succeeded.
+            if (exchangeError) {
+              const { data: { session: current } } = await supabase.auth.getSession();
+              if (!current) throw exchangeError;
+            }
+          } else if (accessToken) {
             const { error: sessionError } = await supabase.auth.setSession({
               access_token: accessToken,
               refresh_token: refreshToken || '',

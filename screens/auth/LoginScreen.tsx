@@ -46,6 +46,7 @@ export default function LoginScreen() {
   const notice =
     noticeKey === "emailConfirmed" ? t("authNoticeEmailConfirmed")
     : noticeKey === "linkExpired" ? t("authNoticeLinkExpired")
+    : noticeKey === "signInIncomplete" ? t("authNoticeSignInIncomplete")
     : null;
 
   // Dynamic dimension tracking for absolute web responsiveness
@@ -232,14 +233,14 @@ export default function LoginScreen() {
       {/* Email input with animated border */}
       <View style={s.inputWrapper}>
         <Text style={s.inputLabel} maxFontSizeMultiplier={1.3}>
-          {language === "id" ? "Email atau Username" : "Email or Username"}
+          Email
         </Text>
         <Animated.View
           style={[s.inputContainer, { borderColor: emailBorderColor }]}
         >
           <Mail size={18} color="rgba(255, 255, 255, 0.4)" strokeWidth={2} />
           <TextInput
- accessibilityLabel={language === "id" ? "Email atau Username" : "Email or Username"}
+            accessibilityLabel="Email"
             style={s.input}
             value={email}
             onChangeText={(text) => {
