@@ -105,7 +105,7 @@ export default function CustomMobileTabBar({ state, descriptors, navigation }: B
               if (route.name === 'profile') IconComponent = User;
 
               return (
-                <IconComponent key={route.key} size={22} color="#FFFFFF" strokeWidth={2.5} />
+                <IconComponent key={route.key} size={22} color={Colors.white} strokeWidth={2.5} />
               );
             })}
           </Animated.View>
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   },
   shadowWrapper: {
     ...Platform.select({
-      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.5, shadowRadius: 20 },
+      ios: { shadowColor: Colors.dark, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.5, shadowRadius: 20 },
       android: { elevation: 10 },
       web: { boxShadow: '0 10px 20px rgba(0,0,0,0.5)' } as unknown as ViewStyle,
     }),

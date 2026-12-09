@@ -24,7 +24,7 @@ export const PersonCard: React.FC<PersonCardProps> = ({ person, onPress, t }) =>
         <Image source={{uri}} style={styles.personImg} />
       ) : (
         <View style={[styles.personImg, styles.personPholder]}>
-          <User size={IconSize.lg} color={Colors.primary} strokeWidth={1.5} />
+          <User size={IconSize.lg} color={Colors.primaryText} strokeWidth={1.5} />
         </View>
       )}
       <View style={{flex: 1}}>

@@ -72,8 +72,9 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
           },
         ]}
       >
-        <Search size={IconSize.md} color={Colors.primary} strokeWidth={2} />
+        <Search size={IconSize.md} color={Colors.primaryText} strokeWidth={2} />
         <TextInput
+ accessibilityLabel={t('searchPlaceholder')}
           ref={inputRef}
           style={styles.searchInput}
           placeholder={
@@ -92,7 +93,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
           autoCapitalize="none"
         />
         {isLoading ? (
-          <ActivityIndicator size="small" color={Colors.primary} />
+          <ActivityIndicator size="small" color={Colors.primaryText} />
         ) : searchText.length > 0 ? (
           <TouchableOpacity
             style={styles.clearBtn}

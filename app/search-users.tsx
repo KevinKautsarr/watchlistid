@@ -99,9 +99,10 @@ export default function UserSearchScreen() {
         <View style={s.searchBarContainer}>
           <Search size={18} color={Colors.text.secondary} style={s.searchIcon} />
           <TextInput
+ accessibilityLabel="Search users"
             style={s.searchInput}
             placeholder="Search users..."
-            placeholderTextColor="rgba(255,255,255,0.4)"
+            placeholderTextColor="rgba(255, 255, 255, 0.5)"
             value={query}
             onChangeText={handleTextChange}
             autoFocus
@@ -119,7 +120,7 @@ export default function UserSearchScreen() {
       {/* Results */}
       {results.status === 'loading' ? (
         <View style={s.center}>
-          <ActivityIndicator size="large" color={Colors.primary} />
+          <ActivityIndicator size="large" color={Colors.primaryText} />
         </View>
       ) : results.data && results.data.length > 0 ? (
         <FlatList

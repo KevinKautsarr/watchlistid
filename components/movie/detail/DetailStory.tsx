@@ -18,7 +18,7 @@ export const DetailStory: React.FC<DetailStoryProps> = ({ overview, keywords, t 
 
   return (
     <View style={styles.storySection}>
-      <Text style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('storyline')}</Text>
+      <Text role="heading" aria-level={2} style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('storyline')}</Text>
       
       {(!expandedStory && overview?.length > 100) ? (
         <Text 
@@ -65,7 +65,7 @@ const styles = StyleSheet.create({
   storySection: { paddingHorizontal: 24, paddingTop: 24, paddingBottom: 24, borderBottomWidth: 1, borderColor: Colors.overlay.light10 },
   sectionTitle: { fontSize: FontSize.xxl, fontWeight: FontWeight.extrabold, color: Colors.white, marginBottom: 12 },
   overviewText: { fontSize: FontSize.base, color: Colors.overlay.light85, lineHeight: 26 },
-  readMore: { color: Colors.primary, fontSize: FontSize.md, fontWeight: FontWeight.semibold, marginTop: 12 },
+  readMore: { color: Colors.primaryText, fontSize: FontSize.md, fontWeight: FontWeight.semibold, marginTop: 12 },
   keywordsRow: { marginTop: 24, flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   keywordPill: { backgroundColor: Colors.overlay.light10, borderRadius: Radius.sm, paddingHorizontal: 16, paddingVertical: 6 },
   keywordText: { fontSize: FontSize.md, color: Colors.white, fontWeight: FontWeight.medium },

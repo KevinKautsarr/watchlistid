@@ -37,7 +37,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             <IconComponent size={30} color={accentColor} strokeWidth={2.2} />
           </View>
 
-          <Text style={s.title} maxFontSizeMultiplier={1.3}>{title}</Text>
+          <Text role="heading" aria-level={2} style={s.title} maxFontSizeMultiplier={1.3}>{title}</Text>
           <Text style={s.message} maxFontSizeMultiplier={1.3}>{message}</Text>
 
           <View style={s.actions}>

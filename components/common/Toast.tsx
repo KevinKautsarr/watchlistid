@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     marginLeft: 2,
   },
   actionText: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontSize: FontSize.md,
     fontWeight: FontWeight.bold,
     textTransform: 'uppercase',

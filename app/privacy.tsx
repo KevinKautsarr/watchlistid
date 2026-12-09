@@ -43,14 +43,14 @@ export default function PrivacyScreen() {
           <TouchableOpacity style={s.backBtn} onPress={() => router.back()}>
             <ChevronLeft size={28} color={Colors.white} />
           </TouchableOpacity>
-          <Text style={s.headerTitle}>Privacy Policy</Text>
+          <Text role="heading" aria-level={1} style={s.headerTitle}>Privacy Policy</Text>
           <View style={s.headerRight} />
         </View>
 
         <ScrollView style={s.scroll} contentContainerStyle={s.scrollContent} showsVerticalScrollIndicator={false}>
           <View style={s.intro}>
             <View style={s.iconCircle}>
-              <Shield size={32} color={Colors.primary} />
+              <Shield size={32} color={Colors.primaryText} />
             </View>
             <Text style={s.introTitle}>Your Privacy Matters</Text>
             <Text style={s.introSub}>At WatchlistID, we believe in radical transparency about how your data is handled.</Text>
@@ -59,8 +59,8 @@ export default function PrivacyScreen() {
           {sections.map((section, i) => (
             <View key={i} style={s.section}>
               <View style={s.sectionHeader}>
-                <section.icon size={20} color={Colors.primary} />
-                <Text style={s.sectionTitle}>{section.title}</Text>
+                <section.icon size={20} color={Colors.primaryText} />
+                <Text role="heading" aria-level={2} style={s.sectionTitle}>{section.title}</Text>
               </View>
               <Text style={s.sectionText}>{section.content}</Text>
             </View>
@@ -94,6 +94,6 @@ const s = StyleSheet.create({
   sectionTitle: { fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white },
   sectionText: { fontSize: 14, color: 'rgba(255,255,255,0.6)', lineHeight: 22 },
   footer: { marginTop: 24, alignItems: 'center' },
-  lastUpdated: { fontSize: 12, color: 'rgba(255,255,255,0.3)', marginBottom: 4 },
-  contact: { fontSize: 13, color: Colors.primary, fontWeight: FontWeight.medium },
+  lastUpdated: { fontSize: 12, color: 'rgba(255,255,255,0.6)', marginBottom: 4 },
+  contact: { fontSize: 13, color: Colors.primaryText, fontWeight: FontWeight.medium },
 });

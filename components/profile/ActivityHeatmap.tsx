@@ -100,7 +100,7 @@ function DayDetailModal({ visible, date, logs, loading, onClose, locale }: {
         </TouchableOpacity>
       </View>
       {loading ? (
-        <ActivityIndicator color={Colors.primary} style={{ marginVertical: 32 }} />
+        <ActivityIndicator color={Colors.primaryText} style={{ marginVertical: 32 }} />
       ) : logs.length === 0 ? (
         <View style={s.emptyDay}>
           <Text style={s.emptyDayText}>{t('activityNoLogs')}</Text>
@@ -280,7 +280,7 @@ export default function ActivityHeatmap({ userId }: { userId: string }) {
 
   const hasActivity = Object.values(dayMap).some(v => v > 0);
 
-  if (loading) return <View style={s.loadWrap}><ActivityIndicator size="small" color={Colors.primary} /></View>;
+  if (loading) return <View style={s.loadWrap}><ActivityIndicator size="small" color={Colors.primaryText} /></View>;
   if (!hasActivity) return null;
 
   const gridBody = (
@@ -336,7 +336,7 @@ export default function ActivityHeatmap({ userId }: { userId: string }) {
     <View style={s.container}>
       {/* Title + filter bar */}
       <View style={s.topRow}>
-        <Text style={s.title}>{t('activityTitle')}</Text>
+        <Text role="heading" aria-level={2} style={s.title}>{t('activityTitle')}</Text>
         <View style={s.filters}>
           {(['1M','3M','6M','1Y'] as Range[]).map(r => (
             <TouchableOpacity key={r} style={[s.fBtn, range===r && s.fBtnOn, cursorPointer]} onPress={() => setRange(r)}>
@@ -384,12 +384,12 @@ const s = StyleSheet.create({
   fBtnTxt: { color: 'rgba(255,255,255,0.62)', fontSize: FontSize.xs, fontWeight: FontWeight.bold },
   fBtnTxtOn: { color: Colors.white },
 
-  monthLabel: { color: 'rgba(255,255,255,0.4)', fontSize: 10, fontWeight: FontWeight.semibold },
-  dayLabel:   { color: 'rgba(255,255,255,0.3)', fontSize: 9 },
+  monthLabel: { color: 'rgba(255,255,255,0.6)', fontSize: 12, fontWeight: FontWeight.semibold },
+  dayLabel:   { color: 'rgba(255,255,255,0.6)', fontSize: 12 },
 
   legend:     { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: Spacing.sm, justifyContent: 'flex-end' },
   legendCell: { borderRadius: 2, width: 12, height: 12 },
-  legendTxt:  { color: 'rgba(255,255,255,0.3)', fontSize: 10 },
+  legendTxt:  { color: 'rgba(255,255,255,0.6)', fontSize: 12 },
 
   // Legend tooltip
   legendWrapper: { position: 'relative', alignItems: 'flex-end', marginTop: Spacing.sm },
@@ -411,7 +411,7 @@ const s = StyleSheet.create({
   tooltipRow:   { flexDirection: 'row', gap: 12, alignItems: 'center' },
   tooltipItem:  { alignItems: 'center', gap: 4 },
   tooltipSwatch:{ width: 12, height: 12, borderRadius: 2 },
-  tooltipLabel: { color: 'rgba(255,255,255,0.55)', fontSize: 9, fontWeight: '600' as const },
+  tooltipLabel: { color: 'rgba(255,255,255,0.55)', fontSize: 12, fontWeight: '600' as const },
   tooltipArrow: {
     position: 'absolute',
     bottom: -5,
@@ -462,7 +462,7 @@ const s = StyleSheet.create({
   emptyDay:    { paddingVertical: Spacing.xl, alignItems: 'center' },
   emptyDayText:{ color: 'rgba(255,255,255,0.62)', fontSize: FontSize.sm, fontStyle: 'italic' },
 
-  logCountText: { color: Colors.primary, fontSize: FontSize.xs, fontWeight: FontWeight.bold, marginBottom: Spacing.md, letterSpacing: 0.8, textTransform: 'uppercase' },
+  logCountText: { color: Colors.primaryText, fontSize: FontSize.xs, fontWeight: FontWeight.bold, marginBottom: Spacing.md, letterSpacing: 0.8, textTransform: 'uppercase' },
   logItem:  {
     flexDirection: 'row',
     alignItems: 'center',

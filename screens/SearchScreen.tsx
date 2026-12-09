@@ -514,8 +514,9 @@ export default function SearchScreen() {
                 },
               ]}
             >
-              <Search size={IconSize.md} color={Colors.primary} strokeWidth={2} />
+              <Search size={IconSize.md} color={Colors.primaryText} strokeWidth={2} />
               <TextInput
+ accessibilityLabel={t('searchPlaceholder')}
                 ref={inputRef}
                 style={styles.searchInput}
                 placeholder={t("searchIn").replace(
@@ -533,7 +534,7 @@ export default function SearchScreen() {
                 autoCapitalize="none"
               />
               {isLoading ? (
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={Colors.primaryText} />
               ) : searchText.length > 0 ? (
                 <TouchableOpacity
                   style={styles.clearBtn}
@@ -616,7 +617,7 @@ export default function SearchScreen() {
                               ]}
                               onPress={() => setSearchText(txt)}
                             >
-                              <Clock size={IconSize.sm} color={Colors.primary} />
+                              <Clock size={IconSize.sm} color={Colors.primaryText} />
                               <Text style={styles.recentTxt}>{txt}</Text>
                             </Pressable>
                             <TouchableOpacity
@@ -649,7 +650,7 @@ export default function SearchScreen() {
                             >
                               <TrendingUp
                                 size={IconSize.xs}
-                                color={Colors.primary}
+                                color={Colors.primaryText}
                               />
                               <Text style={styles.pillTxt}>{txt}</Text>
                             </Pressable>
@@ -684,7 +685,7 @@ export default function SearchScreen() {
               ) : (
                 <ActivityIndicator
                   size="large"
-                  color={Colors.primary}
+                  color={Colors.primaryText}
                   style={styles.loadingIndicator}
                 />
               )

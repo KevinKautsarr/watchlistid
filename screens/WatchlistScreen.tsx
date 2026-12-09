@@ -311,9 +311,9 @@ const WatchlistScreen: React.FC = () => {
         >
           <Text style={styles.sortByLbl}>{t('sort')}</Text>
           {isAscending ? (
-            <ArrowUp size={IconSize.xs} color={Colors.primary} strokeWidth={3} />
+            <ArrowUp size={IconSize.xs} color={Colors.primaryText} strokeWidth={3} />
           ) : (
-            <ArrowDown size={IconSize.xs} color={Colors.primary} strokeWidth={3} />
+            <ArrowDown size={IconSize.xs} color={Colors.primaryText} strokeWidth={3} />
           )}
         </TouchableOpacity>
         

@@ -14,10 +14,10 @@ export default function ErrorScreen() {
   return (
     <View style={s.container}>
       <View style={s.iconBox}>
-        <ShieldAlert size={60} color={Colors.primary} strokeWidth={1.5} />
+        <ShieldAlert size={60} color={Colors.primaryText} strokeWidth={1.5} />
       </View>
       
-      <Text style={s.title}>Akun Bermasalah</Text>
+      <Text role="heading" aria-level={2} style={s.title}>Akun Bermasalah</Text>
       <Text style={s.desc}>
         Sistem kami gagal menyiapkan profil kamu. Ini bisa terjadi karena kendala jaringan atau masalah teknis pada server kami.
       </Text>
@@ -39,7 +39,7 @@ export default function ErrorScreen() {
 const s = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A0A0B',
+    backgroundColor: Colors.background,
     alignItems: 'center',
     justifyContent: 'center',
     padding: Spacing.xxl,

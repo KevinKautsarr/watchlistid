@@ -44,7 +44,7 @@ export default function AboutScreen() {
           >
             <ChevronLeft size={28} color={Colors.white} />
           </TouchableOpacity>
-          <Text style={s.headerTitle}>{t('about')}</Text>
+          <Text role="heading" aria-level={1} style={s.headerTitle}>{t('about')}</Text>
           <View style={s.headerRight} />
         </View>
 
@@ -88,7 +88,7 @@ export default function AboutScreen() {
 
             <TouchableOpacity style={s.linkItem} onPress={handleShareApp}>
               <View style={[s.linkIconBox, { backgroundColor: 'rgba(199,31,55,0.1)' }]}>
-                <Heart size={20} color={Colors.primary} />
+                <Heart size={20} color={Colors.primaryText} />
               </View>
               <Text style={s.linkLabel}>Share WatchlistID</Text>
               <ChevronRight size={16} color="rgba(255,255,255,0.2)" />
@@ -97,7 +97,7 @@ export default function AboutScreen() {
 
           {/* Legal Section */}
           <View style={s.legalSection}>
-            <Text style={s.sectionTitle}>LEGAL</Text>
+            <Text role="heading" aria-level={2} style={s.sectionTitle}>LEGAL</Text>
             <View style={s.legalBox}>
               <TouchableOpacity style={s.legalItem} onPress={() => router.push('/privacy')}>
                 <Shield size={18} color="rgba(255,255,255,0.4)" />
@@ -177,7 +177,7 @@ const s = StyleSheet.create({
     })
   },
   appName: { fontSize: 28, fontWeight: FontWeight.black, color: Colors.white, marginBottom: 4 },
-  version: { fontSize: 13, color: 'rgba(255,255,255,0.4)', fontWeight: FontWeight.bold, letterSpacing: 0.5, marginBottom: 12 },
+  version: { fontSize: 13, color: 'rgba(255,255,255,0.6)', fontWeight: FontWeight.bold, letterSpacing: 0.5, marginBottom: 12 },
   tagline: { fontSize: 15, color: 'rgba(255,255,255,0.62)', textAlign: 'center' },
 
   section: { marginBottom: 32 },
@@ -207,7 +207,7 @@ const s = StyleSheet.create({
   linkLabel: { flex: 1, fontSize: 16, color: Colors.white, fontWeight: FontWeight.medium },
 
   legalSection: { marginBottom: 40 },
-  sectionTitle: { fontSize: 12, fontWeight: FontWeight.black, color: 'rgba(255,255,255,0.2)', letterSpacing: 2, marginBottom: 12, paddingLeft: 4 },
+  sectionTitle: { fontSize: 12, fontWeight: FontWeight.black, color: 'rgba(255,255,255,0.6)', letterSpacing: 2, marginBottom: 12, paddingLeft: 4 },
   legalBox: { 
     backgroundColor: 'rgba(255,255,255,0.03)', 
     borderRadius: Radius.xl, 
@@ -219,6 +219,6 @@ const s = StyleSheet.create({
   legalDivider: { height: 1, backgroundColor: 'rgba(255,255,255,0.05)', marginHorizontal: 16 },
 
   footer: { alignItems: 'center' },
-  footerText: { fontSize: 13, color: 'rgba(255,255,255,0.2)', fontWeight: FontWeight.bold, marginBottom: 4 },
-  footerSubText: { fontSize: 11, color: 'rgba(255,255,255,0.1)' },
+  footerText: { fontSize: 13, color: 'rgba(255,255,255,0.6)', fontWeight: FontWeight.bold, marginBottom: 4 },
+  footerSubText: { fontSize: 12, color: 'rgba(255,255,255,0.6)' },
 });

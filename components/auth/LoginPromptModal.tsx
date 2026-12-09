@@ -39,10 +39,10 @@ export default function LoginPromptModal({
           </TouchableOpacity>
 
           <View style={s.iconBox}>
-            <LogIn size={32} color={Colors.primary} strokeWidth={2.5} />
+            <LogIn size={32} color={Colors.primaryText} strokeWidth={2.5} />
           </View>
 
-          <Text style={s.title}>{title}</Text>
+          <Text role="heading" aria-level={2} style={s.title}>{title}</Text>
           <Text style={s.message}>{message}</Text>
 
           <View style={s.actions}>
@@ -78,7 +78,7 @@ const s = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.08)',
     ...Platform.select({
-      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.5, shadowRadius: 20 },
+      ios: { shadowColor: Colors.dark, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.5, shadowRadius: 20 },
       android: { elevation: 20 },
       web: { boxShadow: '0 10px 40px rgba(0,0,0,0.5)' } as unknown as ViewStyle,
     }),

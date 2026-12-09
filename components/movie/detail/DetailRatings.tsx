@@ -30,7 +30,7 @@ export const DetailRatings: React.FC<DetailRatingsProps> = ({ movie, userRating,
         <View style={styles.vDivider} />
         <View style={styles.ratingCol}>
           <Text style={styles.ratingLabel} maxFontSizeMultiplier={1.3}>{t('popularity')}</Text>
-          <TrendingUp size={IconSize.md} color={Colors.primary} strokeWidth={2} />
+          <TrendingUp size={IconSize.md} color={Colors.primaryText} strokeWidth={2} />
           <Text style={styles.popScore} maxFontSizeMultiplier={1.3}>{movie.popularity?.toFixed(0)}</Text>
         </View>
         <View style={styles.vDivider} />
@@ -42,7 +42,7 @@ export const DetailRatings: React.FC<DetailRatingsProps> = ({ movie, userRating,
           <Text style={styles.ratingLabel} maxFontSizeMultiplier={1.3}>{t('yourRatingLabel')}</Text>
           {userRating ? (
             <>
-              <Star size={IconSize.md} color={Colors.primary} fill={Colors.primary} strokeWidth={0} />
+              <Star size={IconSize.md} color={Colors.primaryText} fill={Colors.primary} strokeWidth={0} />
               <Text style={styles.userRateScore} maxFontSizeMultiplier={1.3}>{userRating}/10</Text>
             </>
           ) : (
@@ -90,8 +90,8 @@ const styles = StyleSheet.create({
   voteCount: { fontSize: FontSize.sm, color: 'rgba(255,255,255,0.62)', marginTop: 4 },
   vDivider: { width: 1, height: 60, backgroundColor: 'rgba(255,255,255,0.1)' },
   popScore: { fontSize: FontSize.xxl, fontWeight: FontWeight.extrabold, color: Colors.white },
-  userRateScore: { fontSize: FontSize.md, color: Colors.primary, fontWeight: FontWeight.bold, marginTop: 4 },
-  rateTextAction: { fontSize: FontSize.md, color: Colors.primary, fontWeight: FontWeight.bold, marginTop: 4 },
+  userRateScore: { fontSize: FontSize.md, color: Colors.primaryText, fontWeight: FontWeight.bold, marginTop: 4 },
+  rateTextAction: { fontSize: FontSize.md, color: Colors.primaryText, fontWeight: FontWeight.bold, marginTop: 4 },
   communityRatingCard: {
     backgroundColor: `${Colors.accent}14`,
     marginHorizontal: 24,

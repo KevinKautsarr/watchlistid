@@ -18,7 +18,7 @@ const RatingBadge: React.FC<RatingBadgeProps> = ({
 
   return (
     <View style={[styles.container, style]}>
-      <Star size={iconSize} color="#F5C518" fill="#F5C518" strokeWidth={0} />
+      <Star size={iconSize} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
       <Text style={[
         styles.rating,
         size === 'sm' && styles.textSmall,

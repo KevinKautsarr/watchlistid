@@ -78,7 +78,7 @@ const SplashScreen: React.FC = () => {
     <View style={styles.container}>
       {/* Ambient Glow: Gradasi dibuat seolah memancar dari tengah */}
       <LinearGradient 
-        colors={['#1A0405', '#0A0A0B', '#0A0A0B']} 
+        colors={['#1A0405', Colors.background, Colors.background]} 
         locations={[0, 0.4, 1]}
         style={StyleSheet.absoluteFill} 
       />
@@ -108,7 +108,7 @@ const SplashScreen: React.FC = () => {
       </View>
 
       <Animated.View style={[styles.bottomContainer, { opacity: loaderOpacity }]}>
-        <ActivityIndicator size="small" color={Colors.primary} />
+        <ActivityIndicator size="small" color={Colors.primaryText} />
       </Animated.View>
     </View>
   );
@@ -117,7 +117,7 @@ const SplashScreen: React.FC = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A0A0B', // Warna dasar solid
+    backgroundColor: Colors.background, // Warna dasar solid
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -145,7 +145,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   appAccent: {
-    color: Colors.primary, // 'ID' akan memiliki warna merah
+    color: Colors.primaryText, // 'ID' akan memiliki warna merah
   },
   tagline: {
     fontSize: FontSize.sm,

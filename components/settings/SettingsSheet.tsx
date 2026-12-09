@@ -72,7 +72,7 @@ const SettingsSheet: React.FC<SettingsSheetProps> = ({
       id: 'password', 
       label: 'Ganti Password', 
       icon: Key, 
-      color: Colors.primary,
+      color: Colors.primaryText,
       onPress: () => { onClose(); onPasswordPress?.(); } 
     },
   ];
@@ -90,7 +90,7 @@ const SettingsSheet: React.FC<SettingsSheetProps> = ({
         <View style={s.sheet}>
           <View style={s.handle} />
           
-          <Text style={s.title} maxFontSizeMultiplier={1.3}>{t('settings')}</Text>
+          <Text role="heading" aria-level={2} style={s.title} maxFontSizeMultiplier={1.3}>{t('settings')}</Text>
 
           <ScrollView style={s.scroll} showsVerticalScrollIndicator={false}>
             <View style={s.section}>
@@ -137,9 +137,9 @@ const SettingsSheet: React.FC<SettingsSheetProps> = ({
                   }}
                 >
                   <View style={[s.iconBox, { backgroundColor: Colors.primary + '18' }]}>
-                    <LogOut size={20} color={Colors.primary} strokeWidth={2.2} />
+                    <LogOut size={20} color={Colors.primaryText} strokeWidth={2.2} />
                   </View>
-                  <Text style={[s.menuLabel, { color: Colors.primary, fontWeight: FontWeight.bold }]}>{t('signOut')}</Text>
+                  <Text style={[s.menuLabel, { color: Colors.primaryText, fontWeight: FontWeight.bold }]}>{t('signOut')}</Text>
                 </TouchableOpacity>
               )}
             </View>
@@ -228,13 +228,13 @@ const s = StyleSheet.create({
   versionText: {
     fontSize: 12,
     fontWeight: FontWeight.bold,
-    color: 'rgba(255,255,255,0.2)',
+    color: 'rgba(255,255,255,0.6)',
     letterSpacing: 1,
     marginBottom: 4,
   },
   footerText: {
-    fontSize: 11,
-    color: 'rgba(255,255,255,0.15)',
+    fontSize: 12,
+    color: 'rgba(255,255,255,0.6)',
   },
 });
 

@@ -121,7 +121,7 @@ export default function AuthCallbackScreen() {
 
   return (
     <View style={s.container}>
-      <ActivityIndicator size="large" color={Colors.primary} />
+      <ActivityIndicator size="large" color={Colors.primaryText} />
     </View>
   );
 }

@@ -43,14 +43,14 @@ export default function TermsScreen() {
           <TouchableOpacity style={s.backBtn} onPress={() => router.back()}>
             <ChevronLeft size={28} color={Colors.white} />
           </TouchableOpacity>
-          <Text style={s.headerTitle}>Terms of Service</Text>
+          <Text role="heading" aria-level={1} style={s.headerTitle}>Terms of Service</Text>
           <View style={s.headerRight} />
         </View>
 
         <ScrollView style={s.scroll} contentContainerStyle={s.scrollContent} showsVerticalScrollIndicator={false}>
           <View style={s.intro}>
             <View style={s.iconCircle}>
-              <FileText size={32} color={Colors.primary} />
+              <FileText size={32} color={Colors.primaryText} />
             </View>
             <Text style={s.introTitle}>Terms of Service</Text>
             <Text style={s.introSub}>By using WatchlistID, you agree to follow these simple rules to keep our community safe and enjoyable for everyone.</Text>
@@ -59,8 +59,8 @@ export default function TermsScreen() {
           {sections.map((section, i) => (
             <View key={i} style={s.section}>
               <View style={s.sectionHeader}>
-                <section.icon size={20} color={Colors.primary} />
-                <Text style={s.sectionTitle}>{section.title}</Text>
+                <section.icon size={20} color={Colors.primaryText} />
+                <Text role="heading" aria-level={2} style={s.sectionTitle}>{section.title}</Text>
               </View>
               <Text style={s.sectionText}>{section.content}</Text>
             </View>
@@ -94,6 +94,6 @@ const s = StyleSheet.create({
   sectionTitle: { fontSize: 16, fontWeight: FontWeight.bold, color: Colors.white },
   sectionText: { fontSize: 14, color: 'rgba(255,255,255,0.6)', lineHeight: 22 },
   footer: { marginTop: 24, alignItems: 'center' },
-  lastUpdated: { fontSize: 12, color: 'rgba(255,255,255,0.3)', marginBottom: 4 },
-  footerNote: { fontSize: 11, color: 'rgba(255,255,255,0.2)', textAlign: 'center' },
+  lastUpdated: { fontSize: 12, color: 'rgba(255,255,255,0.6)', marginBottom: 4 },
+  footerNote: { fontSize: 12, color: 'rgba(255,255,255,0.6)', textAlign: 'center' },
 });

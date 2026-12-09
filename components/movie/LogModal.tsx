@@ -144,7 +144,7 @@ export default function LogModal({ visible, onClose, movie, existingLog }: LogMo
             <TouchableOpacity style={[s.closeBtn, cursorPointer]} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close modal">
               <X size={IconSize.lg} color={Colors.white} />
             </TouchableOpacity>
-            <Text style={s.title} maxFontSizeMultiplier={1.3}>
+            <Text role="heading" aria-level={2} style={s.title} maxFontSizeMultiplier={1.3}>
               {movie.media_type === 'tv' ? t('logShow') : t('logMovie')}
             </Text>
             <TouchableOpacity 
@@ -155,7 +155,7 @@ export default function LogModal({ visible, onClose, movie, existingLog }: LogMo
               accessibilityLabel="Save review"
             >
               {isLoading ? (
-                <ActivityIndicator size="small" color="#fff" />
+                <ActivityIndicator size="small" color={Colors.white} />
               ) : (
                 <Text style={s.saveText} maxFontSizeMultiplier={1.3}>{t('save')}</Text>
               )}
@@ -163,7 +163,7 @@ export default function LogModal({ visible, onClose, movie, existingLog }: LogMo
           </View>
 
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={s.content}>
-            <Star size={IconSize.lg} color={Colors.primary} fill={Colors.primary} />
+            <Star size={IconSize.lg} color={Colors.primaryText} fill={Colors.primary} />
             <Text style={s.movieTitle} maxFontSizeMultiplier={1.3}>
               {'title' in movie ? movie.title : 'name' in movie ? movie.name : ''}
             </Text>
@@ -185,6 +185,7 @@ export default function LogModal({ visible, onClose, movie, existingLog }: LogMo
                   <Text style={[s.dateBtnText, watchedDate === today && s.dateBtnTextActive]}>{t('today')}</Text>
                 </TouchableOpacity>
                 <TextInput
+ accessibilityLabel={t('watchedOn')}
                   style={s.dateInput}
                   value={watchedDate}
                   onChangeText={setWatchedDate}
@@ -237,6 +238,7 @@ export default function LogModal({ visible, onClose, movie, existingLog }: LogMo
                 </View>
               ) : (
                 <TextInput
+ accessibilityLabel={t('reviewPlaceholder')}
                   style={s.textArea}
                   placeholder={t('reviewPlaceholder')}
                   placeholderTextColor={Colors.overlay.light30}
@@ -254,6 +256,8 @@ export default function LogModal({ visible, onClose, movie, existingLog }: LogMo
               <TouchableOpacity 
                 style={s.spoilerBtn} 
                 activeOpacity={0.8}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: isSpoiler }}
                 onPress={() => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                   setIsSpoiler(!isSpoiler);
@@ -371,7 +375,7 @@ const s = StyleSheet.create({
 
   previewToggle: { flexDirection: 'row', alignItems: 'center', gap: 6, marginLeft: 'auto' },
   previewToggleTxt: { fontSize: FontSize.xs, color: Colors.text.secondary, fontWeight: FontWeight.bold },
-  previewToggleTxtActive: { color: Colors.primary },
+  previewToggleTxtActive: { color: Colors.primaryText },
   previewArea: {
     backgroundColor: Colors.overlay.light3,
     borderRadius: Radius.lg,
@@ -381,14 +385,14 @@ const s = StyleSheet.create({
     minHeight: 120,
   },
   previewPholder: { color: Colors.overlay.light30, fontSize: FontSize.sm, fontStyle: 'italic' },
-  required: { color: Colors.primary },
+  required: { color: Colors.primaryText },
   bottomSpacer: { height: 40 },
 });
 
 const markdownStyles = {
   body: { color: Colors.white, fontSize: FontSize.base },
-  heading1: { color: Colors.primary, fontWeight: FontWeight.black, marginVertical: 10 },
+  heading1: { color: Colors.primaryText, fontWeight: FontWeight.black, marginVertical: 10 },
   heading2: { color: Colors.white, fontWeight: FontWeight.bold, marginVertical: 8 },
-  code_inline: { backgroundColor: Colors.overlay.light10, padding: 4, borderRadius: 4, color: Colors.primary },
+  code_inline: { backgroundColor: Colors.overlay.light10, padding: 4, borderRadius: 4, color: Colors.primaryText },
   blockquote: { borderLeftWidth: 4, borderLeftColor: Colors.primary, paddingLeft: 12, marginVertical: 10 },
 };

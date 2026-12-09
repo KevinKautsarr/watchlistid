@@ -56,6 +56,7 @@ import { FavoritesProvider } from '@/context/FavoritesContext';
 import ErrorBoundary from '@/components/common/ErrorBoundary';
 import OfflineGuard from '@/components/common/OfflineGuard';
 import ErrorScreen from './error';
+import { Colors } from '@/constants/theme';
 
 // Global Polish: Enable font scaling but recommend max multipliers for layout-critical text
 // Note: individual components will be updated to use maxFontSizeMultiplier where necessary
@@ -95,7 +96,7 @@ function WebHead() {
     // SEO basics
     setMeta('description', 'WatchlistID is your personal movie and TV show tracker. Discover trending films, build your watchlist, rate what you have watched, and follow friends.');
     setMeta('robots', 'index, follow');
-    setMeta('theme-color', '#641220');
+    setMeta('theme-color', Colors.primaryDarkest);
     setMeta('color-scheme', 'dark');
 
     // Open Graph
@@ -283,15 +284,15 @@ function RootLayoutNav() {
 
   if (isLoading) {
     return (
-      <View style={{ flex: 1, backgroundColor: '#0A0A0B', justifyContent: 'center', alignItems: 'center' }}>
+      <View style={{ flex: 1, backgroundColor: Colors.background, justifyContent: 'center', alignItems: 'center' }}>
         {/* LCP candidate: text is immediately visible so Lighthouse can measure it */}
         <Text
-          style={{ color: '#C71F37', fontSize: 28, fontWeight: '900', letterSpacing: 3, marginBottom: 24 }}
+          style={{ color: Colors.primaryText, fontSize: 28, fontWeight: '900', letterSpacing: 3, marginBottom: 24 }}
           allowFontScaling={false}
         >
           WATCHLISTID
         </Text>
-        <ActivityIndicator color="#C71F37" size="large" accessibilityLabel="Loading aplikasi" aria-label="Loading aplikasi" />
+        <ActivityIndicator color={Colors.primary} size="large" accessibilityLabel="Loading aplikasi" aria-label="Loading aplikasi" />
       </View>
     );
   }
@@ -309,7 +310,7 @@ function RootLayoutNav() {
 
   return (
     <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <View style={{ flex: 1, flexDirection: 'row', backgroundColor: '#0A0A0B' }}>
+      <View style={{ flex: 1, flexDirection: 'row', backgroundColor: Colors.background }}>
         <BackgroundAuras />
         {/* Clip wrapper: GPU-promoted layer via willChange + translateZ(0).
             Animating `width` normally triggers layout reflow on every frame.
@@ -347,15 +348,15 @@ function RootLayoutNav() {
               {
                 transform: [{ translateX: collapsed ? 72 - 13 : 240 - 13 }],
                 transition: 'transform 0.18s cubic-bezier(0.4, 0, 0.2, 1)',
-                backgroundColor: hovered ? '#C71F37' : '#121215',
-                borderColor: hovered ? '#C71F37' : 'rgba(255,255,255,0.06)',
+                backgroundColor: hovered ? Colors.primary : '#121215',
+                borderColor: hovered ? Colors.primary : 'rgba(255,255,255,0.06)',
               } as any,
               cursorPointer,
             ]}
           >
             {collapsed
-              ? <ChevronRight size={16} color="#FFFFFF" strokeWidth={2.5} />
-              : <ChevronLeft  size={16} color="#FFFFFF" strokeWidth={2.5} />}
+              ? <ChevronRight size={16} color={Colors.white} strokeWidth={2.5} />
+              : <ChevronLeft  size={16} color={Colors.white} strokeWidth={2.5} />}
           </Pressable>
         )}
         <View style={{ flex: 1, overflow: 'hidden' }}>
@@ -369,12 +370,12 @@ function RootLayoutNav() {
               headerShown: true,
               headerTransparent: true,
               title: 'Profile',
-              headerTintColor: '#F5F0F1',
+              headerTintColor: Colors.text.primary,
               headerTitleAlign: 'left',
               headerTitleStyle: {
                 fontSize: 18,
                 fontWeight: '800',
-                color: '#F5F0F1',
+                color: Colors.text.primary,
               },
               headerBackground: () => <GlassHeaderBackground />,
               headerStyle: { backgroundColor: 'transparent' }

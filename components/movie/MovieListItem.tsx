@@ -138,9 +138,9 @@ const MovieListItem: React.FC<MovieListItemProps> = React.memo(({
                   {status === 'watched' ? (
                     <MessageSquare size={IconSize.sm} color={Colors.ratingGold} strokeWidth={2.5} />
                   ) : watched ? (
-                    <Check size={IconSize.md} color={Colors.primary} strokeWidth={3} />
+                    <Check size={IconSize.md} color={Colors.primaryText} strokeWidth={3} />
                   ) : (
-                    <Eye size={IconSize.sm} color={Colors.primary} strokeWidth={2.5} />
+                    <Eye size={IconSize.sm} color={Colors.primaryText} strokeWidth={2.5} />
                   )}
                 </TouchableOpacity>
               )}
@@ -163,9 +163,9 @@ const MovieListItem: React.FC<MovieListItemProps> = React.memo(({
               accessibilityLabel={inWatchlist ? t('removeFromWatchlistLabel') : t('addToWatchlist')}
             >
               {inWatchlist ? (
-                <Check size={IconSize.md} color={Colors.primary} strokeWidth={3} />
+                <Check size={IconSize.md} color={Colors.primaryText} strokeWidth={3} />
               ) : (
-                <Plus size={IconSize.md} color={Colors.primary} strokeWidth={2.5} />
+                <Plus size={IconSize.md} color={Colors.primaryText} strokeWidth={2.5} />
               )}
             </TouchableOpacity>
           )}
@@ -198,7 +198,7 @@ const styles = StyleSheet.create({
     zIndex: 10,
   },
   rankBadgeText: { 
-    fontSize: 10, 
+    fontSize: 12, 
     fontWeight: FontWeight.black, 
     color: Colors.white 
   },
@@ -207,7 +207,7 @@ const styles = StyleSheet.create({
     height: 88, 
     minHeight: 88,
     borderRadius: Radius.sm, 
-    backgroundColor: '#0A0A0B', 
+    backgroundColor: Colors.background, 
     overflow: 'hidden' 
   },
   contentCol: { 
@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
     alignItems: 'center' 
   },
   watchedBtn: { 
-    backgroundColor: '#0A0A0B' 
+    backgroundColor: Colors.background 
   },
   unwatchedBtn: { 
     backgroundColor: 'rgba(229, 9, 20, 0.12)',
@@ -272,7 +272,7 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.bold 
   },
   watchedIcon: { 
-    color: Colors.primary, 
+    color: Colors.primaryText, 
     fontSize: FontSize.lg 
   },
   unwatchedIcon: { 
@@ -303,12 +303,12 @@ const styles = StyleSheet.create({
     flexShrink: 0, 
   },
   wlCircleActive: { 
-    backgroundColor: '#0A0A0B', 
+    backgroundColor: Colors.background, 
     borderWidth: 0,
   },
   wlIcon: { 
     fontSize: FontSize.xl, 
-    color: Colors.primary 
+    color: Colors.primaryText 
   },
   wlIconActive: { 
     color: Colors.white 
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.4)',
   },
   planBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     color: Colors.text.secondary,
     fontWeight: FontWeight.bold,
   },
@@ -351,8 +351,8 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.primary,
   },
   watchedBadgeText: {
-    fontSize: 10,
-    color: Colors.primary,
+    fontSize: 12,
+    color: Colors.primaryText,
     fontWeight: FontWeight.bold,
   },
   reviewedBadge: {
@@ -360,7 +360,7 @@ const styles = StyleSheet.create({
     backgroundColor: `${Colors.ratingGold}0D`,
   },
   reviewedBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     color: Colors.ratingGold,
     fontWeight: FontWeight.bold,
   },

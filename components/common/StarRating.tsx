@@ -23,8 +23,8 @@ export default function StarRating({
     const isHalf = rating >= starValue - 0.5 && rating < starValue;
 
     const StarComponent = isHalf ? StarHalf : Star;
-    const color = isFull || isHalf ? '#F5C518' : 'rgba(255,255,255,0.1)';
-    const fillColor = isFull ? '#F5C518' : isHalf ? '#F5C518' : 'transparent';
+    const color = isFull || isHalf ? Colors.ratingGold : 'rgba(255,255,255,0.1)';
+    const fillColor = isFull ? Colors.ratingGold : isHalf ? Colors.ratingGold : 'transparent';
 
     if (interactive && onRatingChange) {
       return (

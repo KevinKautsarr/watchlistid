@@ -159,10 +159,10 @@ const NotificationScreen: React.FC = () => {
           <ChevronLeft size={IconSize.lg} color={Colors.white} strokeWidth={2.5} />
         </TouchableOpacity>
         
-        <Text style={s.headerTitle} maxFontSizeMultiplier={1.3}>{t('notifications')}</Text>
+        <Text role="heading" aria-level={1} style={s.headerTitle} maxFontSizeMultiplier={1.3}>{t('notifications')}</Text>
         
         <TouchableOpacity style={[s.headerBtn, cursorPointer]} onPress={handleMarkAllRead} accessibilityRole="button" accessibilityLabel="Clear all notifications">
-          <Trash2 size={IconSize.md} color={Colors.primary} strokeWidth={2} />
+          <Trash2 size={IconSize.md} color={Colors.primaryText} strokeWidth={2} />
         </TouchableOpacity>
       </View>
 

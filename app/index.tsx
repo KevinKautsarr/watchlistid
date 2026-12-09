@@ -5,6 +5,7 @@ import { Stack, Redirect } from 'expo-router';
 import Head from 'expo-router/head';
 import { useAuth } from '@/context/AuthContext';
 import { nativeDriver } from '@/utils/animation';
+import { Colors } from '@/constants/theme';
 
 export default function AppEntry() {
   const { isLoading } = useAuth();
@@ -57,6 +58,6 @@ export default function AppEntry() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0A0A0B', // Samakan dengan warna background SplashScreen agar transisi seamless
+    backgroundColor: Colors.background, // Samakan dengan warna background SplashScreen agar transisi seamless
   },
 });

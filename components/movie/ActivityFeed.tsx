@@ -324,7 +324,7 @@ const s = StyleSheet.create({
     marginBottom: 2,
   },
   typeBadgeText: {
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: FontWeight.bold,
   },
   watchedLabel: {

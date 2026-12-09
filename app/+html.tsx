@@ -81,12 +81,12 @@ export default function Root({ children }: PropsWithChildren) {
 
             /* Focus ring for accessibility */
             *:focus-visible {
-              outline: 2px solid #C71F37;
+              outline: 2px solid #F0495F;
               outline-offset: 2px;
             }
 
             /* Link hover */
-            a:hover { color: #E01E37; }
+            a:hover { color: #F0495F; }
 
             /* Glassmorphism card utility */
             .glass-card {
@@ -104,23 +104,15 @@ export default function Root({ children }: PropsWithChildren) {
             .shimmer-slider {
               animation: shimmer-animation 1.2s infinite linear;
             }
+
+            /* Reduced motion: keep loading state visible but static */
+            @media (prefers-reduced-motion: reduce) {
+              .shimmer-slider { animation: none; opacity: 0.35; }
+              html { scroll-behavior: auto; }
+            }
           `
         }} />
 
-        <script dangerouslySetInnerHTML={{
-          __html: `
-            // Suppress known React Native Web warnings dari library internal
-            const originalWarn = console.error;
-            console.error = (...args) => {
-              if (
-                typeof args[0] === 'string' &&
-                (args[0].includes('collapsable') ||
-                 args[0].includes('non-boolean attribute'))
-              ) return;
-              originalWarn(...args);
-            };
-          `
-        }} />
       </head>
       <body>{children}</body>
     </html>

@@ -146,7 +146,7 @@ export default function ReviewCard({ review }: ReviewCardProps) {
 
         <TouchableOpacity style={s.actionBtn} onPress={handleToggleComments} activeOpacity={0.7}>
           <MessageSquare size={18} color={showComments ? Colors.primary : Colors.text.secondary} />
-          <Text style={[s.actionText, showComments && { color: Colors.primary }]}>
+          <Text style={[s.actionText, showComments && { color: Colors.primaryText }]}>
             {showComments ? 'Hide Replies' : 'Reply'}
           </Text>
         </TouchableOpacity>
@@ -188,9 +188,10 @@ export default function ReviewCard({ review }: ReviewCardProps) {
           {/* Comment Input */}
           <View style={s.inputRow}>
             <TextInput
+ accessibilityLabel={"Write a reply..."}
               style={s.textInput}
               placeholder="Write a reply..."
-              placeholderTextColor="rgba(255,255,255,0.4)"
+              placeholderTextColor="rgba(255, 255, 255, 0.5)"
               value={commentInput}
               onChangeText={setCommentInput}
               multiline
@@ -382,7 +383,7 @@ const s = StyleSheet.create({
   },
   commentDate: {
     color: Colors.text.secondary,
-    fontSize: FontSize.xxs,
+    fontSize: FontSize.xs,
   },
   commentContent: {
     color: 'rgba(255,255,255,0.85)',

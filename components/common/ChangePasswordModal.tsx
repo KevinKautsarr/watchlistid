@@ -67,9 +67,9 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({ visible, onCl
           {/* Header */}
           <View style={s.header}>
             <View style={s.iconWrap}>
-              <Key size={22} color={Colors.primary} strokeWidth={2} />
+              <Key size={22} color={Colors.primaryText} strokeWidth={2} />
             </View>
-            <Text style={s.title} maxFontSizeMultiplier={1.3}>{t('changePassword')}</Text>
+            <Text role="heading" aria-level={2} style={s.title} maxFontSizeMultiplier={1.3}>{t('changePassword')}</Text>
             <TouchableOpacity onPress={handleClose} style={s.closeBtn} activeOpacity={0.7}>
               <X size={20} color={Colors.text.secondary} />
             </TouchableOpacity>
@@ -86,6 +86,7 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({ visible, onCl
               <Text style={s.label} maxFontSizeMultiplier={1.3}>{t('newPassword')}</Text>
               <View style={s.inputWrap}>
                 <TextInput
+ accessibilityLabel={t('newPassword')}
                   style={s.input}
                   value={newPassword}
                   onChangeText={setNewPassword}
@@ -104,6 +105,7 @@ const ChangePasswordModal: React.FC<ChangePasswordModalProps> = ({ visible, onCl
               <Text style={s.label} maxFontSizeMultiplier={1.3}>{t('confirmPassword')}</Text>
               <View style={s.inputWrap}>
                 <TextInput
+ accessibilityLabel={t('repeatNewPassword')}
                   style={s.input}
                   value={confirmPassword}
                   onChangeText={setConfirmPassword}

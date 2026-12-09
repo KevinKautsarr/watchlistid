@@ -29,13 +29,14 @@ export const Colors = {
     primary:   '#F5F0F1',  // Warm white
     secondary: '#A89098',  // Muted rose-gray
     inverse:   '#0A0A0B',
-    accent:    '#C71F37',  // Brand red
+    accent:    '#F0495F',  // Brand red tuned for text/icons on dark (>=4.5:1 on all surfaces)
   },
 
   // === ACCENT ===
   ratingGold:  '#F5C518',  // Rating gold (unchanged)
   accentRed:   '#C71F37',  // (legacy alias of the brand red)
   accent:      '#C71F37',  // Brand red — action CTAs (Save/Share, active pill)
+  primaryText: '#F0495F',  // Brand red for text and icons on dark surfaces (fills keep `primary`)
   secondary:   '#1E1218',  // surfaceElevated used as secondary bg
   success:     '#22C55E',
   warning:     '#F59E0B',
@@ -44,7 +45,7 @@ export const Colors = {
   // === TAB BAR ===
   tabBarBackground: '#0F080A',
   tabBarActive:     '#C71F37',
-  tabBarInactive:   '#6B5058',
+  tabBarInactive:   '#9A8088',  // >=4.5:1 on tabBarBackground
 
   // === OVERLAY ===
   overlay: {

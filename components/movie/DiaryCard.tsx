@@ -117,7 +117,7 @@ const DiaryCard: React.FC<DiaryCardProps> = React.memo(({ log, onDelete, onPress
                   accessibilityRole="button"
                   accessibilityLabel={t('clickToReveal')}
                 >
-                  <EyeOff size={IconSize.sm} color={Colors.primary} style={styles.spoilerIcon} />
+                  <EyeOff size={IconSize.sm} color={Colors.primaryText} style={styles.spoilerIcon} />
                   <Text style={styles.spoilerText} maxFontSizeMultiplier={1.3}>
                     {t('clickToReveal')}
                   </Text>
@@ -144,7 +144,7 @@ const DiaryCard: React.FC<DiaryCardProps> = React.memo(({ log, onDelete, onPress
               accessibilityRole="button"
               accessibilityLabel="Tulis ulasan"
             >
-              <MessageSquare size={12} color={Colors.primary} strokeWidth={2.5} />
+              <MessageSquare size={12} color={Colors.primaryText} strokeWidth={2.5} />
               <Text style={styles.writeReviewBtnText} maxFontSizeMultiplier={1.3}>
                 Tulis Ulasan
               </Text>
@@ -282,7 +282,7 @@ const styles = StyleSheet.create({
   },
   hideBtnText: {
     fontSize: FontSize.xs,
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: FontWeight.bold,
   },
   spoilerIcon: {
@@ -302,9 +302,9 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   writeReviewBtnText: {
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: FontWeight.bold,
-    color: Colors.primary,
+    color: Colors.primaryText,
   },
 });
 

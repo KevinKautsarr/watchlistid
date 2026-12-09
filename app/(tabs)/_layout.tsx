@@ -60,12 +60,12 @@ export default function TabLayout() {
             title: 'Search',
             headerShown: true,
             headerTransparent: true,
-            headerTintColor: '#F5F0F1',
+            headerTintColor: Colors.text.primary,
             headerTitleAlign: 'left',
             headerTitleStyle: {
               fontSize: 18,
               fontWeight: '800',
-              color: '#F5F0F1',
+              color: Colors.text.primary,
               letterSpacing: 0.5,
             },
             headerBackground: () => <GlassHeaderBackground />,
@@ -75,12 +75,12 @@ export default function TabLayout() {
             title: 'Watchlist',
             headerShown: true,
             headerTransparent: true,
-            headerTintColor: '#F5F0F1',
+            headerTintColor: Colors.text.primary,
             headerTitleAlign: 'left',
             headerTitleStyle: {
               fontSize: 18,
               fontWeight: '800',
-              color: '#F5F0F1',
+              color: Colors.text.primary,
               letterSpacing: 0.5,
             },
             headerBackground: () => <GlassHeaderBackground />,
@@ -90,12 +90,12 @@ export default function TabLayout() {
             title: 'Profile',
             headerShown: true,
             headerTransparent: true,
-            headerTintColor: '#F5F0F1',
+            headerTintColor: Colors.text.primary,
             headerTitleAlign: 'left',
             headerTitleStyle: {
               fontSize: 18,
               fontWeight: '800',
-              color: '#F5F0F1',
+              color: Colors.text.primary,
               letterSpacing: 0.5,
             },
             headerBackground: () => <GlassHeaderBackground />,
@@ -108,6 +108,6 @@ export default function TabLayout() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, flexDirection: 'row', backgroundColor: '#0A0A0B' },
+  root: { flex: 1, flexDirection: 'row', backgroundColor: Colors.background },
   content: { flex: 1, overflow: 'hidden' },
 });

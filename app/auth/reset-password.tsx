@@ -220,7 +220,7 @@ export default function ResetPasswordScreen() {
           {!isDesktop && (
             <View style={s.formHeader}>
               <View style={s.welcomeBadge}>
-                <Sparkles size={14} color={Colors.primary} strokeWidth={2.5} />
+                <Sparkles size={14} color={Colors.primaryText} strokeWidth={2.5} />
                 <Text style={s.welcomeBadgeText} maxFontSizeMultiplier={1.3}>
                   {t("resetPassword")}
                 </Text>
@@ -258,6 +258,7 @@ export default function ResetPasswordScreen() {
                 strokeWidth={2}
               />
               <TextInput
+ accessibilityLabel={t('newPassword')}
                 style={s.input}
                 value={password}
                 onChangeText={(text) => {
@@ -267,7 +268,7 @@ export default function ResetPasswordScreen() {
                 onFocus={() => animateFocus(passwordBorderAnim, true)}
                 onBlur={() => animateFocus(passwordBorderAnim, false)}
                 placeholder="••••••••"
-                placeholderTextColor="rgba(255, 255, 255, 0.3)"
+                placeholderTextColor="rgba(255, 255, 255, 0.5)"
                 secureTextEntry={!showPass}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -315,6 +316,7 @@ export default function ResetPasswordScreen() {
                 strokeWidth={2}
               />
               <TextInput
+ accessibilityLabel={t('confirmPassword')}
                 style={s.input}
                 value={confirmPassword}
                 onChangeText={(text) => {
@@ -324,7 +326,7 @@ export default function ResetPasswordScreen() {
                 onFocus={() => animateFocus(confirmBorderAnim, true)}
                 onBlur={() => animateFocus(confirmBorderAnim, false)}
                 placeholder="••••••••"
-                placeholderTextColor="rgba(255, 255, 255, 0.3)"
+                placeholderTextColor="rgba(255, 255, 255, 0.5)"
                 secureTextEntry={!showConfirmPass}
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -420,7 +422,7 @@ export default function ResetPasswordScreen() {
       >
         {isLoading ? (
           <View style={s.loadingContainer}>
-            <ActivityIndicator size="large" color={Colors.primary} />
+            <ActivityIndicator size="large" color={Colors.primaryText} />
           </View>
         ) : (
           <ScrollView
@@ -452,7 +454,7 @@ export default function ResetPasswordScreen() {
                     />
 
                     <Text style={s.brandLogo} maxFontSizeMultiplier={1.3}>
-                      WatchList<Text style={{ color: Colors.primary }}>ID</Text>
+                      WatchList<Text style={{ color: Colors.primaryText }}>ID</Text>
                     </Text>
 
                     <Text style={s.heroTitle} maxFontSizeMultiplier={1.3}>
@@ -579,7 +581,7 @@ const s = StyleSheet.create({
     marginBottom: 48,
   },
   gradientText: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: "900",
   },
   featureBadges: {
@@ -665,7 +667,7 @@ const s = StyleSheet.create({
     color: Colors.white,
     letterSpacing: -1,
   },
-  logoAccent: { color: Colors.primary },
+  logoAccent: { color: Colors.primaryText },
 
   // Glassmorphic Card
   card: {
@@ -702,7 +704,7 @@ const s = StyleSheet.create({
   },
   welcomeBadgeText: {
     fontSize: 12,
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: "700",
     letterSpacing: 0.3,
   },

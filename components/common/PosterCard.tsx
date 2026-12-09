@@ -42,7 +42,7 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
 
     let bgColor = '#1565C0';
     let IconComponent: any = Bookmark;
-    let fill = '#fff';
+    let fill: string = Colors.white;
 
     if (status === 'watched') {
       bgColor = '#B71C1C';
@@ -57,7 +57,7 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
       <View style={[styles.statusBadge, { backgroundColor: bgColor }]}>
         <IconComponent 
           size={13} 
-          color="#fff" 
+          color={Colors.white} 
           fill={fill === 'none' ? undefined : fill} 
           strokeWidth={status === 'watched' ? 3 : 2} 
         />
@@ -90,7 +90,7 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
         {renderStatusBadge()}
       </View>
       <View style={styles.infoRow}>
-        <Star size={12} color="#F5C518" fill="#F5C518" strokeWidth={0} />
+        <Star size={12} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
         <Text style={[styles.ratingText, textColorStyle]} maxFontSizeMultiplier={1.3}>
           {movie.vote_average?.toFixed(1)}
         </Text>

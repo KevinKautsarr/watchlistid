@@ -121,7 +121,7 @@ const styles = StyleSheet.create({
     color: Colors.white,
   },
   movieStatLabel: {
-    fontSize: 10,
+    fontSize: 12,
     color: Colors.text.secondary,
     fontWeight: FontWeight.bold,
     textTransform: 'uppercase',

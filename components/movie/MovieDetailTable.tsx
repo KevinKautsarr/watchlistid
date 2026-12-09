@@ -23,7 +23,7 @@ const DetailCard = ({
   return (
     <View style={styles.card}>
       <View style={styles.cardHeader}>
-        <Icon size={14} color={Colors.primary} strokeWidth={2.5} />
+        <Icon size={14} color={Colors.primaryText} strokeWidth={2.5} />
         <Text style={styles.label} maxFontSizeMultiplier={1.3}>{label}</Text>
       </View>
       <Text style={styles.value} maxFontSizeMultiplier={1.3} numberOfLines={2}>{value}</Text>

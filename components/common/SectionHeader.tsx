@@ -31,6 +31,8 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
           </View>
         )}
         <Text
+          role="heading"
+          aria-level={2}
           style={[
             styles.title, 
             Icon ? styles.titleWithIcon : styles.titlePlain,

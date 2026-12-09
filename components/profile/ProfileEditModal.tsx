@@ -63,12 +63,12 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
             <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
               <X size={24} color={Colors.white} />
             </TouchableOpacity>
-            <Text style={styles.headerTitle}>{t('editProfile')}</Text>
+            <Text role="heading" aria-level={1} style={styles.headerTitle}>{t('editProfile')}</Text>
             <TouchableOpacity onPress={handleSave} disabled={isSaving} style={styles.saveBtn}>
               {isSaving ? (
-                <ActivityIndicator size="small" color={Colors.primary} />
+                <ActivityIndicator size="small" color={Colors.primaryText} />
               ) : (
-                <Check size={24} color={Colors.primary} />
+                <Check size={24} color={Colors.primaryText} />
               )}
             </TouchableOpacity>
           </View>
@@ -91,11 +91,12 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
               <View style={styles.inputGroup}>
                 <Text style={styles.label}>Display Name</Text>
                 <TextInput
+ accessibilityLabel={"Your full name"}
                   style={styles.input}
                   value={fullName}
                   onChangeText={setFullName}
                   placeholder="Your full name"
-                  placeholderTextColor="rgba(255,255,255,0.3)"
+                  placeholderTextColor="rgba(255, 255, 255, 0.5)"
                 />
               </View>
 
@@ -105,11 +106,12 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                 <View style={styles.usernameRow}>
                   <Text style={styles.atSign}>@</Text>
                   <TextInput
+ accessibilityLabel={t('username')}
                     style={[styles.input, styles.usernameInput]}
                     value={username}
                     onChangeText={(v) => setUsername(v.toLowerCase().replace(/\s/g, '_'))}
                     placeholder="unique_handle"
-                    placeholderTextColor="rgba(255,255,255,0.3)"
+                    placeholderTextColor="rgba(255, 255, 255, 0.5)"
                     autoCapitalize="none"
                     autoCorrect={false}
                   />
@@ -122,11 +124,12 @@ const ProfileEditModal: React.FC<ProfileEditModalProps> = ({
                   <Text style={styles.charCount}>{bio.length}/150</Text>
                 </View>
                 <TextInput
+ accessibilityLabel={t('bioLabel')}
                   style={[styles.input, styles.textArea]}
                   value={bio}
                   onChangeText={(text) => text.length <= 150 && setBio(text)}
                   placeholder={t('bioPlaceholder')}
-                  placeholderTextColor="rgba(255,255,255,0.3)"
+                  placeholderTextColor="rgba(255, 255, 255, 0.5)"
                   multiline
                   numberOfLines={4}
                 />
@@ -158,7 +161,7 @@ const styles = StyleSheet.create({
     borderBottomRightRadius: Platform.OS === 'web' ? Radius.xxl : 0,
     overflow: 'hidden',
     ...Platform.select({
-      ios:     { shadowColor: '#000', shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.3, shadowRadius: 20 },
+      ios:     { shadowColor: Colors.dark, shadowOffset: { width: 0, height: 10 }, shadowOpacity: 0.3, shadowRadius: 20 },
       android: { elevation: 10 },
       web:     { boxShadow: '0 10px 40px rgba(0,0,0,0.5)' } as any,
     })
@@ -188,12 +191,12 @@ const styles = StyleSheet.create({
   },
   avatarContainer: { width: 100, height: 100, borderRadius: 50, overflow: 'hidden', position: 'relative' },
   cameraOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.4)', alignItems: 'center', justifyContent: 'center' },
-  changePhotoText: { color: Colors.primary, fontSize: FontSize.sm, fontWeight: FontWeight.bold, marginTop: Spacing.md },
+  changePhotoText: { color: Colors.primaryText, fontSize: FontSize.sm, fontWeight: FontWeight.bold, marginTop: Spacing.md },
   form: { paddingHorizontal: Spacing.xl, marginTop: Spacing.xxl, gap: 24 },
   inputGroup: { width: '100%' },
   labelRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
   label: { color: Colors.text.secondary, fontSize: FontSize.xs, fontWeight: FontWeight.bold, textTransform: 'uppercase', letterSpacing: 1 },
-  charCount: { color: 'rgba(255,255,255,0.3)', fontSize: 10 },
+  charCount: { color: 'rgba(255,255,255,0.6)', fontSize: 12 },
   input: { color: Colors.white, fontSize: FontSize.base, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.1)', paddingVertical: Spacing.sm },
   usernameRow: { flexDirection: 'row', alignItems: 'center', borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.1)' },
   atSign: { color: Colors.text.secondary, fontSize: FontSize.base, paddingVertical: Spacing.sm, marginRight: 2 },

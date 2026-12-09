@@ -78,7 +78,7 @@ export class ErrorBoundary extends React.Component<Props, State> {
       return (
         <View style={styles.container}>
           <Text style={styles.emoji} maxFontSizeMultiplier={1.3}>🎬</Text>
-          <Text style={styles.title} maxFontSizeMultiplier={1.3}>Ups, Ada Kesalahan</Text>
+          <Text role="heading" aria-level={2} style={styles.title} maxFontSizeMultiplier={1.3}>Ups, Ada Kesalahan</Text>
           <Text style={styles.subtitle} maxFontSizeMultiplier={1.3}>
             {chunk
               ? 'Versi aplikasi telah diperbarui. Muat ulang halaman untuk melanjutkan.'

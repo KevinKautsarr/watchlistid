@@ -441,7 +441,7 @@ export default function RegisterScreen() {
       {!isDesktop && (
         <View style={s.formHeader}>
           <View style={s.welcomeBadge}>
-            <Sparkles size={14} color={Colors.primary} strokeWidth={2.5} />
+            <Sparkles size={14} color={Colors.primaryText} strokeWidth={2.5} />
             <Text style={s.welcomeBadgeText} maxFontSizeMultiplier={1.3}>
               {t("joinCommunity")}
             </Text>
@@ -473,13 +473,14 @@ export default function RegisterScreen() {
         >
           <User size={18} color="rgba(255, 255, 255, 0.4)" strokeWidth={2} />
           <TextInput
+ accessibilityLabel={t('username')}
             style={s.input}
             value={username}
             onChangeText={handleUsernameChange}
             onFocus={() => animateFocus(usernameBorderAnim, true)}
             onBlur={() => animateFocus(usernameBorderAnim, false)}
             placeholder="moviefan123"
-            placeholderTextColor="rgba(255, 255, 255, 0.3)"
+            placeholderTextColor="rgba(255, 255, 255, 0.5)"
             autoCapitalize="none"
             autoCorrect={false}
             maxFontSizeMultiplier={1.3}
@@ -502,13 +503,14 @@ export default function RegisterScreen() {
         >
           <Mail size={18} color="rgba(255, 255, 255, 0.4)" strokeWidth={2} />
           <TextInput
+ accessibilityLabel={t('email')}
             style={s.input}
             value={email}
             onChangeText={setEmail}
             onFocus={() => animateFocus(emailBorderAnim, true)}
             onBlur={() => animateFocus(emailBorderAnim, false)}
             placeholder={language === "id" ? "nama@email.com" : "name@email.com"}
-            placeholderTextColor="rgba(255, 255, 255, 0.3)"
+            placeholderTextColor="rgba(255, 255, 255, 0.5)"
             keyboardType="email-address"
             autoCapitalize="none"
             autoCorrect={false}
@@ -530,13 +532,14 @@ export default function RegisterScreen() {
         >
           <Lock size={18} color="rgba(255, 255, 255, 0.4)" strokeWidth={2} />
           <TextInput
+ accessibilityLabel={t('password')}
             style={s.input}
             value={password}
             onChangeText={setPassword}
             onFocus={() => animateFocus(passwordBorderAnim, true)}
             onBlur={() => animateFocus(passwordBorderAnim, false)}
             placeholder={language === "id" ? "Min. 8 karakter" : "Min. 8 characters"}
-            placeholderTextColor="rgba(255, 255, 255, 0.3)"
+            placeholderTextColor="rgba(255, 255, 255, 0.5)"
             secureTextEntry={!showPass}
             maxFontSizeMultiplier={1.3}
           />
@@ -574,13 +577,14 @@ export default function RegisterScreen() {
         >
           <Lock size={18} color="rgba(255, 255, 255, 0.4)" strokeWidth={2} />
           <TextInput
+ accessibilityLabel={t('confirmPassword')}
             style={s.input}
             value={confirm}
             onChangeText={setConfirm}
             onFocus={() => animateFocus(confirmBorderAnim, true)}
             onBlur={() => animateFocus(confirmBorderAnim, false)}
             placeholder={language === "id" ? "Ulangi kata sandi" : "Repeat password"}
-            placeholderTextColor="rgba(255, 255, 255, 0.3)"
+            placeholderTextColor="rgba(255, 255, 255, 0.5)"
             secureTextEntry={!showPass}
             maxFontSizeMultiplier={1.3}
           />
@@ -731,7 +735,7 @@ export default function RegisterScreen() {
 
                   {/* Brand name */}
                   <Text style={s.brandLogo} maxFontSizeMultiplier={1.3}>
-                    WatchList<Text style={{ color: Colors.primary }}>ID</Text>
+                    WatchList<Text style={{ color: Colors.primaryText }}>ID</Text>
                   </Text>
 
                   {/* Hero tagline */}
@@ -886,7 +890,7 @@ const s = StyleSheet.create({
     marginBottom: 48,
   },
   gradientText: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: "900",
   },
   featureBadges: {
@@ -982,7 +986,7 @@ const s = StyleSheet.create({
     color: Colors.white,
     letterSpacing: -1,
   },
-  logoAccent: { color: Colors.primary },
+  logoAccent: { color: Colors.primaryText },
   logoSub: {
     fontSize: FontSize.sm,
     color: "rgba(255,255,255,0.5)",
@@ -1025,7 +1029,7 @@ const s = StyleSheet.create({
   },
   welcomeBadgeText: {
     fontSize: 12,
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: "700",
     letterSpacing: 0.3,
   },
@@ -1152,7 +1156,7 @@ const s = StyleSheet.create({
   },
   signupLink: {
     fontSize: 14,
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: "700",
   },
 

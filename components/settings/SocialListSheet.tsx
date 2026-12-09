@@ -139,9 +139,10 @@ const SocialListSheet: React.FC<SocialListSheetProps> = ({
             <View style={s.searchBar}>
               <Search size={16} color="rgba(255,255,255,0.4)" />
               <TextInput
+ accessibilityLabel={t('searchPlaceholder')}
                 style={s.searchInput}
                 placeholder={t('searchPlaceholder')}
-                placeholderTextColor="rgba(255,255,255,0.3)"
+                placeholderTextColor="rgba(255, 255, 255, 0.5)"
                 value={searchQuery}
                 onChangeText={setSearchQuery}
                 autoCapitalize="none"
@@ -158,7 +159,7 @@ const SocialListSheet: React.FC<SocialListSheetProps> = ({
           {/* List */}
           {loading ? (
             <View style={s.loadingContainer}>
-              <ActivityIndicator color={Colors.primary} size="large" />
+              <ActivityIndicator color={Colors.primaryText} size="large" />
             </View>
           ) : (
             <FlatList
@@ -347,7 +348,7 @@ const s = StyleSheet.create({
     marginBottom: Platform.OS === 'ios' ? 20 : 0,
   },
   closeBtnText: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: FontWeight.bold,
     fontSize: FontSize.base,
   },

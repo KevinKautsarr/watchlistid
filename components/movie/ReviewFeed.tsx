@@ -56,7 +56,7 @@ export default function ReviewFeed({ movieId }: ReviewFeedProps) {
     <View style={s.container}>
       <View style={s.header}>
         <View style={s.titleRow}>
-          <Text style={s.title}>Reviews</Text>
+          <Text role="heading" aria-level={2} style={s.title}>Reviews</Text>
           <View style={s.badge}>
             <Text style={s.badgeText}>{state.data.length}</Text>
           </View>
@@ -173,7 +173,7 @@ const s = StyleSheet.create({
     maxWidth: 240,
   },
   error: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontSize: FontSize.base,
     marginBottom: Spacing.md,
   },

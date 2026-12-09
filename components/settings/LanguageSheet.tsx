@@ -56,9 +56,9 @@ const LanguageSheet: React.FC<LanguageSheetProps> = ({ visible, onClose }) => {
           
           <View style={s.header}>
             <View style={s.iconBg}>
-              <Languages size={22} color={Colors.primary} strokeWidth={2.5} />
+              <Languages size={22} color={Colors.primaryText} strokeWidth={2.5} />
             </View>
-            <Text style={s.title} maxFontSizeMultiplier={1.3}>{t('language')}</Text>
+            <Text role="heading" aria-level={2} style={s.title} maxFontSizeMultiplier={1.3}>{t('language')}</Text>
           </View>
 
           <View style={s.options}>
@@ -86,7 +86,7 @@ const LanguageSheet: React.FC<LanguageSheetProps> = ({ visible, onClose }) => {
 
                   {active && (
                     <View style={s.checkWrap}>
-                      <Check size={18} color={Colors.primary} strokeWidth={3} />
+                      <Check size={18} color={Colors.primaryText} strokeWidth={3} />
                     </View>
                   )}
                 </TouchableOpacity>

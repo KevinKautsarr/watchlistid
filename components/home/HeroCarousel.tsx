@@ -6,6 +6,7 @@ import { Play, Bookmark, Plus, ChevronLeft, ChevronRight, Star } from 'lucide-re
 import { Colors, Radius, FontSize, FontWeight, TMDB_IMAGE_SIZES, IconSize } from '@/constants/theme';
 import { MediaItem } from '@/types';
 import { useLanguage } from '@/context/LanguageContext';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { textShadow, cursorPointer } from '@/utils/webStyles';
 
 
@@ -23,6 +24,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
   data, width, height, onPressItem, onToggleWL, isInWatchlist 
 }) => {
   const { t } = useLanguage();
+  const reducedMotion = useReducedMotion();
   const [idx, setIdx] = useState(0);
   const ref = useRef<ScrollView>(null);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -33,10 +35,12 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
     if (c < 0) c = slides.length - 1;
     else if (c >= slides.length) c = 0;
     setIdx(c);
-    ref.current?.scrollTo({ x: c * width, animated: true });
-  }, [slides.length, width]);
+    ref.current?.scrollTo({ x: c * width, animated: !reducedMotion });
+  }, [slides.length, width, reducedMotion]);
 
   const startAuto = useCallback(() => {
+    // Auto-advancing content is non-essential motion: skip it entirely.
+    if (reducedMotion) return;
     timer.current = setInterval(() => {
       setIdx(prev => {
         const next = (prev + 1) % slides.length;
@@ -44,7 +48,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
         return next;
       });
     }, 7000);
-  }, [slides.length, width]);
+  }, [slides.length, width, reducedMotion]);
 
   useEffect(() => {
     startAuto();
@@ -88,7 +92,7 @@ export const HeroCarousel: React.FC<HeroCarouselProps> = ({
               alt={`Hero banner backdrop ${'title' in m ? m.title : 'name' in m ? m.name : ''}`}
             />
             <LinearGradient
-              colors={['transparent', 'rgba(10,10,11,0.35)', 'rgba(10,10,11,0.80)', '#0A0A0B']}
+              colors={['transparent', 'rgba(10,10,11,0.35)', 'rgba(10,10,11,0.80)', Colors.background]}
               locations={[0, 0.4, 0.7, 1]}
               style={StyleSheet.absoluteFill}
             />
@@ -174,7 +178,7 @@ const s = StyleSheet.create({
   dotActive: { width: 22, height: 6, borderRadius: 3, backgroundColor: Colors.primary },
   arrow: {
     position: 'absolute', top: '42%',
-    width: 38, height: 38, borderRadius: 19,
+    width: 44, height: 44, borderRadius: 22,
     backgroundColor: Colors.overlay.dark50, alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: Colors.overlay.light20,
   },

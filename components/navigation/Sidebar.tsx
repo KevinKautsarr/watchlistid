@@ -77,7 +77,7 @@ const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
         <Pressable style={dialogStyles.card} onPress={() => {}}>
           {/* Icon */}
           <View style={dialogStyles.iconWrap}>
-            <AlertTriangle size={28} color="#C71F37" strokeWidth={2} />
+            <AlertTriangle size={28} color={Colors.primary} strokeWidth={2} />
           </View>
 
           {/* Text */}
@@ -137,7 +137,7 @@ const dialogStyles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'rgba(199,31,55,0.2)',
     ...Platform.select({
-      ios: { shadowColor: '#000', shadowOffset: { width: 0, height: 20 }, shadowOpacity: 0.5, shadowRadius: 40 },
+      ios: { shadowColor: Colors.dark, shadowOffset: { width: 0, height: 20 }, shadowOpacity: 0.5, shadowRadius: 40 },
       android: { elevation: 20 },
       web: { boxShadow: '0 20px 60px rgba(0,0,0,0.6)' } as unknown as ViewStyle,
     }),
@@ -156,7 +156,7 @@ const dialogStyles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '800',
-    color: '#FFFFFF',
+    color: Colors.white,
     textAlign: 'center',
     marginBottom: 8,
     letterSpacing: -0.3,
@@ -195,11 +195,11 @@ const dialogStyles = StyleSheet.create({
     flex: 1,
     height: 46,
     borderRadius: 12,
-    backgroundColor: '#C71F37',
+    backgroundColor: Colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     ...Platform.select({
-      ios: { shadowColor: '#C71F37', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8 },
+      ios: { shadowColor: Colors.primary, shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.4, shadowRadius: 8 },
       android: { elevation: 6 },
       web: { 
         boxShadow: '0 4px 12px rgba(199,31,55,0.4)',
@@ -210,7 +210,7 @@ const dialogStyles = StyleSheet.create({
   btnConfirmText: {
     fontSize: 15,
     fontWeight: '700',
-    color: '#FFFFFF',
+    color: Colors.white,
   },
 });
 
@@ -381,7 +381,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
               <View style={[styles.iconBox, active && styles.iconBoxActive, (hovered || pressed) && !active && styles.iconBoxHover]}>
                 <Icon
                   size={18}
-                  color={active ? '#FFFFFF' : 'rgba(255,255,255,0.62)'}
+                  color={active ? Colors.white : 'rgba(255,255,255,0.62)'}
                   strokeWidth={active ? 2.5 : 2}
                 />
               </View>
@@ -480,14 +480,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ collapsed, onToggle }) => {
                     <>
                       <View style={styles.iconContainer}>
                         <View style={[styles.iconBox, styles.iconBoxLogout, (hovered || pressed) && styles.iconBoxLogoutHover]}>
-                          <LogOut size={16} color={(hovered || pressed) ? '#E01E37' : 'rgba(199,31,55,0.65)'} strokeWidth={2} />
+                          <LogOut size={16} color={(hovered || pressed) ? Colors.gradient.start : 'rgba(199,31,55,0.65)'} strokeWidth={2} />
                         </View>
                       </View>
                       <View style={[styles.labelWrapper, collapsed ? styles.labelWrapperCollapsed : styles.labelWrapperExpanded]}>
                         <Text
                           style={[
                             styles.logoutLabel,
-                            (hovered || pressed) && { color: '#E01E37' },
+                            (hovered || pressed) && { color: Colors.gradient.start },
                           ]}
                           maxFontSizeMultiplier={1.3}
                           numberOfLines={1}
@@ -570,7 +570,7 @@ const styles = StyleSheet.create({
     borderRightWidth: 1,
     borderColor: 'rgba(255,255,255,0.04)',
     ...Platform.select({
-      ios:     { shadowColor: '#000', shadowOffset: { width: 4, height: 0 }, shadowOpacity: 0.35, shadowRadius: 14 },
+      ios:     { shadowColor: Colors.dark, shadowOffset: { width: 4, height: 0 }, shadowOpacity: 0.35, shadowRadius: 14 },
       android: { elevation: 12 },
       web:     { boxShadow: '4px 0 24px rgba(0,0,0,0.5)', contain: 'layout style' } as unknown as ViewStyle,
     }),
@@ -591,15 +591,15 @@ const styles = StyleSheet.create({
   },
   brandTextCollapsed: { opacity: 0, transform: [{ translateX: -8 }] as any },
   brandTextExpanded:  { opacity: 1, transform: [{ translateX: 0  }] as any },
-  brandWordmark: { fontSize: 18, fontWeight: '900', color: '#FFFFFF', letterSpacing: -0.5 },
-  brandWordmarkAccent: { color: PRIMARY },
+  brandWordmark: { fontSize: 18, fontWeight: '900', color: Colors.white, letterSpacing: -0.5 },
+  brandWordmarkAccent: { color: Colors.primaryText },
 
   // ── Divider ──
   divider: { height: 1, backgroundColor: 'rgba(255,255,255,0.04)', marginHorizontal: 14, marginVertical: 4 },
 
   // ── Nav ScrollView ──
   nav: { flex: 1, paddingHorizontal: NAV_PX, paddingTop: 6 },
-  navSection: { fontSize: 9, fontWeight: '700', color: 'rgba(255,255,255,0.40)', letterSpacing: 2, paddingHorizontal: 4, paddingBottom: 6, paddingTop: 2 },
+  navSection: { fontSize: 12, fontWeight: '700', color: 'rgba(255,255,255,0.6)', letterSpacing: 2, paddingHorizontal: 4, paddingBottom: 6, paddingTop: 2 },
   sectionGap: { height: 12 },
   sectionHeaderWrapper: {
     overflow: 'hidden',
@@ -639,7 +639,7 @@ const styles = StyleSheet.create({
   },
   navItemHover:  { backgroundColor: 'rgba(255,255,255,0.04)' },
   navLabel: { fontSize: 14, fontWeight: '600', color: 'rgba(255,255,255,0.58)', flex: 1, ...Platform.select({ web: { whiteSpace: 'nowrap' } as any }) },
-  navLabelActive: { color: '#FFFFFF', fontWeight: '700' },
+  navLabelActive: { color: Colors.white, fontWeight: '700' },
   // Garis merah vertikal di kiri seperti semula
   activeLine: {
     position: 'absolute',
@@ -681,11 +681,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, zIndex: 100,
     ...Platform.select({ web: { boxShadow: '0 4px 14px rgba(0,0,0,0.6)', userSelect: 'none' } as unknown as ViewStyle }),
   },
-  tooltipText: { color: '#FFFFFF', fontSize: 13, fontWeight: '600' },
+  tooltipText: { color: Colors.white, fontSize: 13, fontWeight: '600' },
 
   // ── Footer / logout ──
   sidebarFooter: { paddingHorizontal: 16, paddingBottom: 16, paddingTop: 4 },
-  footerText: { fontSize: 10, color: 'rgba(255,255,255,0.22)', marginTop: 6, textAlign: 'center' },
+  footerText: { fontSize: 12, color: 'rgba(255,255,255,0.6)', marginTop: 6, textAlign: 'center' },
   footerLogout: { paddingHorizontal: NAV_PX, marginBottom: 12 },
   logoutItem: {
     flexDirection: 'row', alignItems: 'center', height: 44, position: 'relative',

@@ -106,7 +106,7 @@ function FavPoster({
             }}
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
           >
-            <X size={12} color="#fff" strokeWidth={3} />
+            <X size={12} color={Colors.white} strokeWidth={3} />
           </TouchableOpacity>
         )}
 
@@ -177,7 +177,7 @@ export default function FavoritesList({ userId, isOwner, data }: FavoritesListPr
   if (isLoading && isOwner) {
     return (
       <View style={styles.loadingWrap}>
-        <ActivityIndicator size="small" color={Colors.primary} />
+        <ActivityIndicator size="small" color={Colors.primaryText} />
       </View>
     );
   }
@@ -198,7 +198,7 @@ export default function FavoritesList({ userId, isOwner, data }: FavoritesListPr
     <View style={styles.section}>
       {/* Header */}
       <View style={styles.headerRow}>
-        <Text style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>
+        <Text role="heading" aria-level={2} style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>
           {t('favoritesSection')}
           {'  '}
           <Text style={styles.sectionCount}>({items.length})</Text>
@@ -316,7 +316,7 @@ const styles = StyleSheet.create({
   sectionCount: {
     fontSize: FontSize.sm, // 14px (Sleek secondary count indicator)
     fontWeight: FontWeight.bold,
-    color: Colors.primary,
+    color: Colors.primaryText,
   },
   editBtn: {
     backgroundColor: 'rgba(255,255,255,0.06)',
@@ -390,7 +390,7 @@ const styles = StyleSheet.create({
   },
   rankText: {
     color: Colors.white,
-    fontSize: FontSize.xxs,
+    fontSize: FontSize.xs,
     fontWeight: FontWeight.black,
     letterSpacing: 0.3,
   },

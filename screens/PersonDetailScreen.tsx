@@ -95,17 +95,17 @@ const PersonDetailScreen: React.FC = (): React.JSX.Element => {
 
           <View style={styles.statsRow}>
             <View style={styles.statCard}>
-              <Calendar size={18} color={Colors.primary} strokeWidth={2} style={styles.statIcon} />
+              <Calendar size={18} color={Colors.primaryText} strokeWidth={2} style={styles.statIcon} />
               <Text style={styles.statValue} maxFontSizeMultiplier={1.3}>{person.birthday ? person.birthday.substring(0,4) : 'N/A'}</Text>
               <Text style={styles.statLabel} maxFontSizeMultiplier={1.3}>{t('born')}</Text>
             </View>
             <View style={styles.statCard}>
-              <Globe size={18} color={Colors.primary} strokeWidth={2} style={styles.statIcon} />
+              <Globe size={18} color={Colors.primaryText} strokeWidth={2} style={styles.statIcon} />
               <Text style={styles.statValue} numberOfLines={1} maxFontSizeMultiplier={1.3}>{person.place_of_birth?.split(',').pop()?.trim() ?? 'N/A'}</Text>
               <Text style={styles.statLabel} maxFontSizeMultiplier={1.3}>{t('birthplace')}</Text>
             </View>
             <View style={styles.statCard}>
-              <TrendingUp size={18} color={Colors.primary} strokeWidth={2} style={styles.statIcon} />
+              <TrendingUp size={18} color={Colors.primaryText} strokeWidth={2} style={styles.statIcon} />
               <Text style={styles.statValue} maxFontSizeMultiplier={1.3}>{person.popularity?.toFixed(0)}</Text>
               <Text style={styles.statLabel} maxFontSizeMultiplier={1.3}>{t('popularity')}</Text>
             </View>
@@ -113,7 +113,7 @@ const PersonDetailScreen: React.FC = (): React.JSX.Element => {
 
           {person.biography ? (
             <View style={styles.section}>
-              <Text style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('biography')}</Text>
+              <Text role="heading" aria-level={2} style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('biography')}</Text>
               <Text style={styles.bioText} numberOfLines={expandedBio ? undefined : 3} maxFontSizeMultiplier={1.3}>
                 {person.biography}
               </Text>
@@ -201,16 +201,16 @@ const styles = StyleSheet.create({
   profileImg: { width: '100%', height: '100%' },
   contentWrap: { paddingTop: 66 },
   nameText: { paddingHorizontal: Spacing.xl, fontSize: 32, fontWeight: FontWeight.black, color: Colors.white },
-  departmentText: { paddingHorizontal: Spacing.xl, fontSize: FontSize.sm, color: Colors.primary, marginTop: 4 },
+  departmentText: { paddingHorizontal: Spacing.xl, fontSize: FontSize.sm, color: Colors.primaryText, marginTop: 4 },
   statsRow: { flexDirection: 'row', paddingHorizontal: Spacing.xl, marginTop: Spacing.lg, gap: 10 },
   statCard: { flex: 1, backgroundColor: Colors.surface, borderRadius: Radius.md, paddingVertical: 12, alignItems: 'center', ...Shadow.md },
   statValue: { fontSize: FontSize.base, fontWeight: FontWeight.bold, color: Colors.white },
-  statLabel: { fontSize: FontSize.xs, color: Colors.primary, marginTop: 2, fontWeight: FontWeight.bold },
+  statLabel: { fontSize: FontSize.xs, color: Colors.primaryText, marginTop: 2, fontWeight: FontWeight.bold },
   section: { paddingHorizontal: Spacing.xl, paddingTop: 24, borderBottomWidth: 1, borderColor: 'rgba(255,255,255,0.1)', paddingBottom: 24 },
   sectionNoPadding: { paddingTop: 24, borderBottomWidth: 1, borderColor: 'rgba(255,255,255,0.1)', paddingBottom: 24 },
   sectionTitle: { fontSize: FontSize.xxl, fontWeight: FontWeight.extrabold, color: Colors.white, marginBottom: 12 },
   bioText: { fontSize: FontSize.base, color: 'rgba(255,255,255,0.85)', lineHeight: 24 },
-  readMore: { color: Colors.primary, fontSize: FontSize.md, fontWeight: FontWeight.semibold, marginTop: 8 },
+  readMore: { color: Colors.primaryText, fontSize: FontSize.md, fontWeight: FontWeight.semibold, marginTop: 8 },
   hScroll: { paddingHorizontal: Spacing.xl, gap: Spacing.md },
   filmRow: { flexDirection: 'row', paddingVertical: 12, borderBottomWidth: 1, borderColor: 'rgba(255,255,255,0.1)' },
   filmYear: { width: 50, fontSize: FontSize.md, fontWeight: FontWeight.bold, color: Colors.white },

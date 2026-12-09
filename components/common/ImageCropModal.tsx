@@ -114,11 +114,11 @@ const ImageCropModal: React.FC<ImageCropModalProps> = ({ visible, imageUri, onCl
         <GestureHandlerRootView style={styles.container}>
           <View style={styles.header}>
             <TouchableOpacity onPress={onClose} style={styles.iconBtn}>
-              <X color="#fff" size={24} />
+              <X color={Colors.white} size={24} />
             </TouchableOpacity>
-            <Text style={styles.title}>Sesuaikan Foto</Text>
+            <Text role="heading" aria-level={2} style={styles.title}>Sesuaikan Foto</Text>
             <TouchableOpacity onPress={handleCrop} style={styles.iconBtn} disabled={isProcessing}>
-              {isProcessing ? <ActivityIndicator color={Colors.primary} size="small" /> : <Check color={Colors.primary} size={24} />}
+              {isProcessing ? <ActivityIndicator color={Colors.primaryText} size="small" /> : <Check color={Colors.primaryText} size={24} />}
             </TouchableOpacity>
           </View>
 
@@ -171,7 +171,7 @@ const styles = StyleSheet.create({
     flex: IS_WEB ? undefined : 1,
     width: IS_WEB ? Math.min(SCREEN_WIDTH * 0.9, 500) : '100%',
     height: IS_WEB ? 600 : '100%',
-    backgroundColor: '#000',
+    backgroundColor: Colors.dark,
     borderRadius: IS_WEB ? Radius.xxl : 0,
     overflow: 'hidden',
   },
@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   title: {
-    color: '#fff',
+    color: Colors.white,
     fontSize: 18,
     fontWeight: FontWeight.bold,
   },
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.bold,
   },
   hint: {
-    color: 'rgba(255,255,255,0.4)',
+    color: 'rgba(255,255,255,0.6)',
     fontSize: 12,
     textAlign: 'center',
     lineHeight: 18,

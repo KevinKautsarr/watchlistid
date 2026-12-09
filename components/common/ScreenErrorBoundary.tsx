@@ -60,10 +60,10 @@ export default class ScreenErrorBoundary extends Component<Props, State> {
       return (
         <View style={s.container}>
           <View style={s.iconBox}>
-            <AlertTriangle size={48} color={Colors.primary} />
+            <AlertTriangle size={48} color={Colors.primaryText} />
           </View>
 
-          <Text style={s.title}>{t?.('screenErrorTitle') || 'Something went wrong'}</Text>
+          <Text role="heading" aria-level={2} style={s.title}>{t?.('screenErrorTitle') || 'Something went wrong'}</Text>
           <Text style={s.message}>{message}</Text>
 
           <TouchableOpacity style={s.retryBtn} onPress={this.handleRetry}>
@@ -148,8 +148,8 @@ const s = StyleSheet.create({
     marginBottom: 4,
   },
   debugText: {
-    color: 'rgba(255,255,255,0.4)',
-    fontSize: 10,
+    color: 'rgba(255,255,255,0.6)',
+    fontSize: 12,
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
 });

@@ -451,7 +451,7 @@ export default function HomeScreen() {
             title={t("browseByGenre")}
             Icon={Flame}
             iconColor="#6C5CE7"
-            textColor="#fff"
+            textColor={Colors.white}
             actionLabel={t("seeAll")}
             onAction={() => router.push("/(tabs)/search")}
           />

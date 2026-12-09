@@ -26,7 +26,7 @@ const EmptyStateCTA: React.FC<EmptyStateCTAProps> = ({ icon, title, subtitle, ac
   return (
     <View style={styles.container}>
       <EmptyStateIcon name={icon} size={size} style={{ marginBottom: Spacing.xl }} />
-      <Text style={styles.title} maxFontSizeMultiplier={1.3}>{title}</Text>
+      <Text role="heading" aria-level={2} style={styles.title} maxFontSizeMultiplier={1.3}>{title}</Text>
       {subtitle && (
         <Text style={styles.subtitle} maxFontSizeMultiplier={1.3}>{subtitle}</Text>
       )}

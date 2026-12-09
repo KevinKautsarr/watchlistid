@@ -186,7 +186,7 @@ export default function ForgotPasswordScreen() {
           {!isDesktop && (
             <View style={s.formHeader}>
               <View style={s.welcomeBadge}>
-                <Sparkles size={14} color={Colors.primary} strokeWidth={2.5} />
+                <Sparkles size={14} color={Colors.primaryText} strokeWidth={2.5} />
                 <Text style={s.welcomeBadgeText} maxFontSizeMultiplier={1.3}>
                   {language === "id" ? "Pemulihan Akun" : "Account Recovery"}
                 </Text>
@@ -221,6 +221,7 @@ export default function ForgotPasswordScreen() {
                 strokeWidth={2}
               />
               <TextInput
+ accessibilityLabel={t('email')}
                 style={s.input}
                 value={email}
                 onChangeText={(text) => {
@@ -232,7 +233,7 @@ export default function ForgotPasswordScreen() {
                 placeholder={
                   language === "id" ? "nama@email.com" : "name@email.com"
                 }
-                placeholderTextColor="rgba(255, 255, 255, 0.3)"
+                placeholderTextColor="rgba(255, 255, 255, 0.5)"
                 keyboardType="email-address"
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -294,7 +295,7 @@ export default function ForgotPasswordScreen() {
             onPress={() => router.back()}
             activeOpacity={0.7}
           >
-            <ArrowLeft size={16} color={Colors.primary} strokeWidth={2.5} />
+            <ArrowLeft size={16} color={Colors.primaryText} strokeWidth={2.5} />
             <Text style={s.backLinkText} maxFontSizeMultiplier={1.3}>
               {t("backToLogin")}
             </Text>
@@ -359,7 +360,7 @@ export default function ForgotPasswordScreen() {
                   />
 
                   <Text style={s.brandLogo} maxFontSizeMultiplier={1.3}>
-                    WatchList<Text style={{ color: Colors.primary }}>ID</Text>
+                    WatchList<Text style={{ color: Colors.primaryText }}>ID</Text>
                   </Text>
 
                   <Text style={s.heroTitle} maxFontSizeMultiplier={1.3}>
@@ -480,7 +481,7 @@ const s = StyleSheet.create({
     marginBottom: 48,
   },
   gradientText: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: "900",
   },
   featureBadges: {
@@ -581,7 +582,7 @@ const s = StyleSheet.create({
     color: Colors.white,
     letterSpacing: -1,
   },
-  logoAccent: { color: Colors.primary },
+  logoAccent: { color: Colors.primaryText },
 
   // Glassmorphic Card
   card: {
@@ -618,7 +619,7 @@ const s = StyleSheet.create({
   },
   welcomeBadgeText: {
     fontSize: 12,
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: "700",
     letterSpacing: 0.3,
   },
@@ -708,7 +709,7 @@ const s = StyleSheet.create({
   },
   backLinkText: {
     fontSize: 14,
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontWeight: "700",
   },
 

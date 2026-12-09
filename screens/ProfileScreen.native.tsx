@@ -118,7 +118,7 @@ export default function ProfileScreen({ userId: propUserId }: ProfileScreenProps
   if (targetProfile.status === 'error') {
     return (
       <View style={styles.errorContainer}>
-        <SearchX size={48} color={Colors.primary} />
+        <SearchX size={48} color={Colors.primaryText} />
         <Text style={styles.errorTitle}>{t('profileNotFound')}</Text>
         <Text style={styles.errorSub}>{t('profileNotFoundDesc')}</Text>
         <TouchableOpacity style={styles.retryBtn} onPress={() => router.back()}>

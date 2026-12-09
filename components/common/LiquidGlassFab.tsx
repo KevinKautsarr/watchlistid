@@ -21,6 +21,7 @@ import {
 } from 'react-native';
 import { ChevronUp } from 'lucide-react-native';
 import { BlurView } from 'expo-blur';
+import { Colors } from '@/constants/theme';
 
 // Haptics opsional — tidak error kalau expo-haptics belum terpasang.
 let Haptics: typeof import('expo-haptics') | null = null;
@@ -187,7 +188,7 @@ const styles = StyleSheet.create({
     // Bayangan luar ditaruh di wrapper (bukan di view ber-overflow:hidden)
     ...Platform.select({
       ios: {
-        shadowColor: '#000',
+        shadowColor: Colors.dark,
         shadowOffset: { width: 0, height: 8 },
         shadowOpacity: 0.45,
         shadowRadius: 20,

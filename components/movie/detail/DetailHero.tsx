@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
   metaText: { fontSize: FontSize.md, color: 'rgba(255,255,255,0.7)' },
   agePill: { backgroundColor: 'rgba(255,255,255,0.15)', borderRadius: Radius.sm, paddingHorizontal: 6, paddingVertical: 2 },
   agePillText: { fontSize: FontSize.sm, fontWeight: FontWeight.bold, color: Colors.white },
-  tagline: { marginTop: 24, fontSize: FontSize.md, color: Colors.primary, fontStyle: 'italic' },
+  tagline: { marginTop: 24, fontSize: FontSize.md, color: Colors.primaryText, fontStyle: 'italic' },
   userRatingOverlayBadge: {
     position: 'absolute', bottom: 20, right: 20, flexDirection: 'row', alignItems: 'center', gap: 6,
     backgroundColor: 'rgba(20,20,20,0.6)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: Radius.full,

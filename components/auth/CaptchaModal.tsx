@@ -125,7 +125,7 @@ export default function CaptchaModal({ visible, onCancel, onVerify }: CaptchaMod
       <View style={s.overlay}>
         <View style={s.container}>
           <View style={s.header}>
-            <Text style={s.title}>Verifikasi Keamanan</Text>
+            <Text role="heading" aria-level={2} style={s.title}>Verifikasi Keamanan</Text>
             <TouchableOpacity onPress={onCancel} style={s.closeBtn}>
               <X size={20} color={Colors.text.secondary} />
             </TouchableOpacity>
@@ -158,7 +158,7 @@ export default function CaptchaModal({ visible, onCancel, onVerify }: CaptchaMod
               />
             ) : (
               <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-                <Text style={{ color: '#fff' }}>WebView tidak didukung.</Text>
+                <Text style={{ color: Colors.white }}>WebView tidak didukung.</Text>
               </View>
             )}
 

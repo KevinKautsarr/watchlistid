@@ -138,7 +138,7 @@ export default function MovieDetailScreen() {
   if (status === 'error' || !data?.movie) {
     return (
       <View style={styles.errorWrapper}>
-        <Info size={48} color={Colors.primary} strokeWidth={1.5} />
+        <Info size={48} color={Colors.primaryText} strokeWidth={1.5} />
         <Text style={styles.errorTitle} maxFontSizeMultiplier={1.3}>
           {t('contentNotFound')}
         </Text>
@@ -345,7 +345,7 @@ export default function MovieDetailScreen() {
           {/* ── TV Show Season & Episode Selector ─────────────── */}
           {type === 'tv' && (movie as any).seasons && (movie as any).seasons.length > 0 && (
             <View style={styles.episodesSection}>
-              <Text style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>
+              <Text role="heading" aria-level={2} style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>
                 {t('seasons') || 'Seasons'}
                 {'  '}
                 <Text style={styles.sectionSubcount}>
@@ -505,7 +505,7 @@ export default function MovieDetailScreen() {
 
           {credits.length > 0 && (
             <View style={styles.castSection}>
-              <Text style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('topCast')}</Text>
+              <Text role="heading" aria-level={2} style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('topCast')}</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hScroll}>
                 {credits.map((actor) => (
                   <CastCard 
@@ -522,7 +522,7 @@ export default function MovieDetailScreen() {
           )}
 
           <View style={styles.detailsSection}>
-            <Text style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('details')}</Text>
+            <Text role="heading" aria-level={2} style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('details')}</Text>
             <MovieDetailTable movie={movie} />
           </View>
 
@@ -532,7 +532,7 @@ export default function MovieDetailScreen() {
         <View style={[bp.isLarge && styles.largeContentFull, bp.isLarge && { maxWidth: bp.maxContentWidth }]}>
           {similar.length > 0 && (
             <View style={styles.similarSection}>
-              <Text style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('moreLikeThis')}</Text>
+              <Text role="heading" aria-level={2} style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{t('moreLikeThis')}</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.hScroll}>
                 {similar.map((item) => (
                   <PosterCard 
@@ -630,7 +630,7 @@ const styles = StyleSheet.create({
     fontWeight: FontWeight.semibold,
   },
   seasonPillTextActive: {
-    color: '#FFFFFF',
+    color: Colors.white,
     fontWeight: FontWeight.bold,
   },
   episodeList: {
@@ -654,14 +654,14 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   episodeNum: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontSize: FontSize.xs,
     fontWeight: FontWeight.bold,
     letterSpacing: 0.5,
     marginBottom: 2,
   },
   episodeTitle: {
-    color: '#FFFFFF',
+    color: Colors.white,
     fontSize: FontSize.base,
     fontWeight: FontWeight.bold,
     paddingRight: 8,
@@ -678,7 +678,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   sectionSubcount: {
-    color: Colors.primary,
+    color: Colors.primaryText,
     fontSize: FontSize.lg,
     fontWeight: FontWeight.semibold,
   },
@@ -710,7 +710,7 @@ const styles = StyleSheet.create({
   },
   completedBadgeText: {
     color: Colors.success,
-    fontSize: 10,
+    fontSize: 12,
     fontWeight: FontWeight.bold,
   },
   progressBarBg: {

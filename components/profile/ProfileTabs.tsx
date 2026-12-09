@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
   tabLabelTextActive: { color: Colors.white },
   tabBadge: { backgroundColor: 'rgba(255,255,255,0.08)', borderRadius: 6, minWidth: 20, paddingVertical: 2, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center' },
   tabBadgeActive: { backgroundColor: 'rgba(255,255,255,0.18)' },
-  tabBadgeText: { fontSize: 10, fontWeight: FontWeight.bold, color: 'rgba(255,255,255,0.6)' },
+  tabBadgeText: { fontSize: 12, fontWeight: FontWeight.bold, color: 'rgba(255,255,255,0.6)' },
   tabBadgeTextActive: { color: Colors.white },
 });
 
