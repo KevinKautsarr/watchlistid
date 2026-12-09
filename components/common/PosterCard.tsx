@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet, TouchableOpacity, Platform } from 'react-native';
 import SafeImage from '@/components/common/SafeImage';
+import WebHitArea from '@/components/common/WebHitArea';
 import { Star, Bookmark, Check } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { Colors, Spacing, Radius, FontSize, FontWeight, Shadow, TMDB_IMAGE_SIZES } from '@/constants/theme';
@@ -79,11 +80,12 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
         <TouchableOpacity
           onPress={toggleWatchlist}
           activeOpacity={0.7}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           style={[styles.statusBadge, saved ? styles.saveBtnActive : styles.saveBtn]}
           accessibilityRole="button"
           accessibilityLabel={`${saved ? t('removeFromWatchlistLabel') : t('addToWatchlist')}: ${displayTitle}`}
         >
+          <WebHitArea slop={10} />
           <Bookmark
             size={13}
             color={Colors.white}

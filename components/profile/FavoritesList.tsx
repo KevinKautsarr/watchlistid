@@ -22,6 +22,7 @@ import { useFavorites, FavoriteItem } from '@/context/FavoritesContext';
 import { useBreakpoint } from '@/hooks/useBreakpoint';
 import { cursorPointer } from '@/utils/webStyles';
 import { useLanguage } from '@/context/LanguageContext';
+import WebHitArea from '@/components/common/WebHitArea';
 
 // ── Conditional drag import (mobile only) ─────────────────────────────────
 let DraggableFlatList: any = null;
@@ -106,6 +107,7 @@ function FavPoster({
             }}
             hitSlop={{ top: 11, bottom: 11, left: 11, right: 11 }}
           >
+            <WebHitArea slop={11} />
             <X size={12} color={Colors.white} strokeWidth={3} />
           </TouchableOpacity>
         )}

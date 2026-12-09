@@ -21,6 +21,9 @@ const translations = {
     // Auth
     authTagline: "Your personal movie universe",
     signIn: "Sign In",
+    loginPromptTitle: "Sign in to continue",
+    loginPromptMessage: "Your watchlist and profile are available once you sign in.",
+    notNow: "Not now",
     welcomeBack: "Welcome back 👋",
     email: "Email",
     password: "Password",
@@ -230,7 +233,7 @@ const translations = {
     noEpisodesFoundSub: "Episodes for this season are not available yet.",
 
     // Movie Details
-    imdbRating: "IMDB RATING",
+    tmdbRating: "TMDB RATING",
     popularity: "POPULARITY",
     yourRatingLabel: "YOUR RATING",
     log: "Log",
@@ -411,6 +414,9 @@ const translations = {
     // Auth
     authTagline: "Semesta film pribadimu",
     signIn: "Masuk",
+    loginPromptTitle: "Masuk untuk Melanjutkan",
+    loginPromptMessage: "Daftar tontonan dan profil hanya tersedia untuk pengguna yang sudah masuk.",
+    notNow: "Nanti",
     welcomeBack: "Selamat datang kembali 👋",
     email: "Email",
     password: "Kata Sandi",
@@ -618,7 +624,7 @@ const translations = {
     noEpisodesFoundSub: "Episode untuk musim ini belum tersedia.",
 
     // Movie Details
-    imdbRating: "RATING IMDB",
+    tmdbRating: "RATING TMDB",
     popularity: "POPULARITAS",
     yourRatingLabel: "NILAI KAMU",
     log: "Catat",

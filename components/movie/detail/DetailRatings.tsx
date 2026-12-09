@@ -19,7 +19,7 @@ export const DetailRatings: React.FC<DetailRatingsProps> = ({ movie, userRating,
     <View style={[bp.isLarge && { flexDirection: 'column', width: 300, paddingHorizontal: 0 }, !bp.isLarge && { width: '100%' }]}>
       <View style={[styles.ratingBlock, bp.isLarge && { paddingHorizontal: 0, borderBottomWidth: 0 }]}>
         <View style={styles.ratingCol}>
-          <Text style={styles.ratingLabel} maxFontSizeMultiplier={1.3}>{t('imdbRating')}</Text>
+          <Text style={styles.ratingLabel} maxFontSizeMultiplier={1.3}>{t('tmdbRating')}</Text>
           <View style={styles.scoreRow}>
             <Star size={28} color={Colors.ratingGold} fill={Colors.ratingGold} strokeWidth={0} />
             <Text style={styles.scoreVal} maxFontSizeMultiplier={1.3}>{movie.vote_average?.toFixed(1)}</Text>

@@ -146,7 +146,8 @@ const PROTECTED_ROUTES: string[] = ['watchlist', 'profile', 'notifications', 'se
 const BackgroundAuras: React.FC = () => {
   if (Platform.OS !== 'web') return null;
   return (
-    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+    // overflow: hidden keeps the 800px auras from widening the page on narrow screens
+    <View style={[StyleSheet.absoluteFill, { overflow: 'hidden' }]} pointerEvents="none">
       <View
         style={{
           position: 'absolute',

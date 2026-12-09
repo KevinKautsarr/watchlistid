@@ -35,6 +35,7 @@ import { useLoginPrompt } from "@/hooks/useLoginPrompt";
 import { MediaItem } from "@/types";
 import { cursorPointer } from "@/utils/webStyles";
 import LiquidGlassFab from "@/components/common/LiquidGlassFab";
+import WebHitArea from "@/components/common/WebHitArea";
 
 const GENRES = [
   { id: 28, nameKey: "genreAction", image: "/ff2ti5DkA9UYLzyqhQfI2kZqEuh.jpg" },
@@ -218,9 +219,10 @@ export default function HomeScreen() {
             <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
               onPress={() => router.push("/search-users")}
               accessibilityRole="button"
-              accessibilityLabel="Cari teman"
+              accessibilityLabel={t('findFriends')}
               style={[s.headerIcon, cursorPointer]}
             >
+              <WebHitArea slop={4} />
               <UserPlus size={20} color={Colors.white} />
             </TouchableOpacity>
             <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
@@ -228,6 +230,7 @@ export default function HomeScreen() {
               onPress={() => router.push("/(tabs)/profile")}
               accessibilityRole="button"
             >
+              <WebHitArea slop={4} />
               <Avatar uri={avatarUrl} name={username} size={36} />
             </TouchableOpacity>
           </View>

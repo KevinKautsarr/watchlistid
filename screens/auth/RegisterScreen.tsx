@@ -45,6 +45,7 @@ import CaptchaModal from "@/components/auth/CaptchaModal";
 import { useLanguage } from "@/context/LanguageContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { typedFrom } from "@/supabase";
+import WebHitArea from "@/components/common/WebHitArea";
 
 const LOGO_WEB = require("../../assets/images/icon.png");
 
@@ -551,6 +552,7 @@ export default function RegisterScreen() {
             activeOpacity={0.7}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
+            <WebHitArea slop={10} />
             {showPass ? (
               <EyeOff
                 size={18}

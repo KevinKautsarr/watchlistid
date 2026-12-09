@@ -8,6 +8,7 @@ import { MovieLog } from '@/types';
 import { useLanguage } from '@/context/LanguageContext';
 import { formatHumanDate } from '@/utils/dateFormatter';
 import RatingBadge from '@/components/common/RatingBadge';
+import WebHitArea from '@/components/common/WebHitArea';
 
 interface DiaryCardProps {
   log: MovieLog;
@@ -50,6 +51,7 @@ const DiaryCard: React.FC<DiaryCardProps> = React.memo(({ log, onDelete, onPress
               accessibilityRole="button"
               accessibilityLabel="Delete log"
             >
+              <WebHitArea slop={15} />
               <Trash2 size={IconSize.sm} color={Colors.overlay.light30} />
             </TouchableOpacity>
           )}

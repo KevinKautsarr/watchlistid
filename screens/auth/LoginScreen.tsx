@@ -33,6 +33,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import WebHitArea from "@/components/common/WebHitArea";
 
 const LOGO_WEB = require("../../assets/images/icon.png");
 
@@ -253,6 +254,7 @@ export default function LoginScreen() {
             activeOpacity={0.7}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
+            <WebHitArea slop={10} />
             <Text style={s.forgotTextInline} maxFontSizeMultiplier={1.3}>
               {language === "id" ? "Lupa?" : "Forgot?"}
             </Text>
@@ -285,6 +287,7 @@ export default function LoginScreen() {
             activeOpacity={0.7}
             hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           >
+            <WebHitArea slop={10} />
             {showPass ? (
               <EyeOff
                 size={18}

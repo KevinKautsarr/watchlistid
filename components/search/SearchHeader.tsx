@@ -16,6 +16,7 @@ import { Colors, FontSize, FontWeight, IconSize, Radius, Shadow, Spacing } from 
 import { SearchFilterRow } from './SearchFilterRow';
 import { useLoginPrompt } from '@/hooks/useLoginPrompt';
 import { cursorPointer } from '@/utils/webStyles';
+import WebHitArea from '@/components/common/WebHitArea';
 
 interface SearchHeaderProps {
   activeCat: string | null;
@@ -99,6 +100,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
             style={styles.clearBtn}
             onPress={() => setSearchText('')}
           >
+            <WebHitArea slop={9} />
             <X size={IconSize.xs} color={Colors.white} strokeWidth={3} />
           </TouchableOpacity>
         ) : null}
@@ -123,7 +125,7 @@ export const SearchHeader: React.FC<SearchHeaderProps> = ({
             setSearchMode('media');
           }}
           accessibilityRole="tab"
-          accessibilityLabel="Cari Film & TV"
+          accessibilityLabel="Film & TV"
         >
           <Text
             style={[

@@ -75,6 +75,7 @@ import { FetchState, MediaItem, UserProfile } from "@/types";
 import { PersonCard } from "@/components/search/PersonCard";
 import { SearchEmptyState } from "@/components/search/SearchEmptyState";
 import { SearchHeader } from "@/components/search/SearchHeader";
+import WebHitArea from "@/components/common/WebHitArea";
 
 // ─── Interfaces & Constants ──────────────────────────────────────────────────
 interface CatConfig {
@@ -540,6 +541,7 @@ export default function SearchScreen() {
                   style={styles.clearBtn}
                   onPress={() => setSearchText("")}
                 >
+                  <WebHitArea slop={9} />
                   <X size={IconSize.xs} color={Colors.white} strokeWidth={3} />
                 </TouchableOpacity>
               ) : null}
@@ -624,6 +626,7 @@ export default function SearchScreen() {
                               style={styles.deleteRecentItemBtn}
                               onPress={() => deleteRecentSearch(txt)}
                             >
+                              <WebHitArea slop={6} />
                               <X size={16} color={Colors.text.secondary} />
                             </TouchableOpacity>
                           </View>

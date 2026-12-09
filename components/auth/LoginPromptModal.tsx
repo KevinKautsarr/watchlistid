@@ -3,6 +3,7 @@ import { View, Text, StyleSheet, Modal, TouchableOpacity, Platform, ViewStyle } 
 import { LogIn, X } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
 import { Colors, Spacing, Radius, FontSize, FontWeight } from '@/constants/theme';
+import { useLanguage } from '@/context/LanguageContext';
 
 interface LoginPromptModalProps {
   visible: boolean;
@@ -11,13 +12,14 @@ interface LoginPromptModalProps {
   message?: string;
 }
 
-export default function LoginPromptModal({ 
-  visible, 
-  onClose, 
-  title = "Masuk untuk Melanjutkan",
-  message = "Daftar tontonan dan profil hanya tersedia untuk pengguna yang sudah masuk." 
+export default function LoginPromptModal({
+  visible,
+  onClose,
+  title,
+  message,
 }: LoginPromptModalProps) {
   const router = useRouter();
+  const { t } = useLanguage();
 
   React.useEffect(() => {
     if (visible && Platform.OS === 'web') {
@@ -42,16 +44,16 @@ export default function LoginPromptModal({
             <LogIn size={32} color={Colors.primaryText} strokeWidth={2.5} />
           </View>
 
-          <Text role="heading" aria-level={2} style={s.title}>{title}</Text>
-          <Text style={s.message}>{message}</Text>
+          <Text role="heading" aria-level={2} style={s.title}>{title ?? t('loginPromptTitle')}</Text>
+          <Text style={s.message}>{message ?? t('loginPromptMessage')}</Text>
 
           <View style={s.actions}>
             <TouchableOpacity style={s.cancelBtn} onPress={onClose}>
-              <Text style={s.cancelText}>Nanti</Text>
+              <Text style={s.cancelText}>{t('notNow')}</Text>
             </TouchableOpacity>
 
             <TouchableOpacity style={s.loginBtn} onPress={handleLogin}>
-              <Text style={s.loginText}>Masuk</Text>
+              <Text style={s.loginText}>{t('signIn')}</Text>
             </TouchableOpacity>
           </View>
         </View>

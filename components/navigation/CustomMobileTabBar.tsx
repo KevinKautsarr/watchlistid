@@ -6,6 +6,7 @@ import Svg, { Path } from 'react-native-svg';
 import { Home, Compass, Bookmark, User } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 
 import { Colors } from '@/constants/theme';
 import { nativeDriver } from '@/utils/animation';
@@ -21,8 +22,17 @@ const ACTIVE_TINT = Colors.primary;
 const BAR_BG = Colors.tabBarBackground;
 const INACTIVE_TINT = Colors.text.secondary;
 
+// Same translation keys as the desktop sidebar, so both navs announce the same names.
+const TAB_LABEL_KEYS: Record<string, 'tabHome' | 'tabDiscover' | 'tabWatchlist' | 'tabProfile'> = {
+  index: 'tabHome',
+  search: 'tabDiscover',
+  watchlist: 'tabWatchlist',
+  profile: 'tabProfile',
+};
+
 export default function CustomMobileTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { user } = useAuth();
+  const { t } = useLanguage();
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   
@@ -112,7 +122,7 @@ export default function CustomMobileTabBar({ state, descriptors, navigation }: B
         </Animated.View>
 
         {/* Invisible clickable layer & Inactive Icons */}
-        <View style={styles.tabsRow}>
+        <View style={styles.tabsRow} accessibilityRole="tablist">
           {state.routes.map((route, index) => {
             const isFocused = state.index === index;
 
@@ -145,6 +155,9 @@ export default function CustomMobileTabBar({ state, descriptors, navigation }: B
                 activeOpacity={1}
                 onPress={onPress}
                 style={styles.tabButton}
+                accessibilityRole="tab"
+                accessibilityLabel={TAB_LABEL_KEYS[route.name] ? t(TAB_LABEL_KEYS[route.name]) : route.name}
+                aria-selected={isFocused}
               >
                 {!isFocused && (
                   <IconComponent size={24} color={INACTIVE_TINT} strokeWidth={1.5} />

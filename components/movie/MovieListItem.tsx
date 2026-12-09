@@ -8,6 +8,7 @@ import { MediaItem } from '@/types/tmdb';
 import { WatchlistItem } from '@/types/watchlist';
 import RatingBadge from '@/components/common/RatingBadge';
 import { useLanguage } from '@/context/LanguageContext';
+import WebHitArea from '@/components/common/WebHitArea';
 
 
 interface MovieListItemProps {
@@ -135,6 +136,7 @@ const MovieListItem: React.FC<MovieListItemProps> = React.memo(({
                   accessibilityRole="button"
                   accessibilityLabel={status === 'watched' ? t('writeReview') : (watched ? t('markUnwatched') : t('markWatched'))}
                 >
+                  <WebHitArea slop={4} />
                   {status === 'watched' ? (
                     <MessageSquare size={IconSize.sm} color={Colors.ratingGold} strokeWidth={2.5} />
                   ) : watched ? (
@@ -151,6 +153,7 @@ const MovieListItem: React.FC<MovieListItemProps> = React.memo(({
                 accessibilityRole="button"
                 accessibilityLabel={t('removeFromWatchlistLabel')}
               >
+                <WebHitArea slop={4} />
                 <Trash2 size={IconSize.sm} color={Colors.text.secondary} strokeWidth={2} />
               </TouchableOpacity>
             </>
@@ -162,6 +165,7 @@ const MovieListItem: React.FC<MovieListItemProps> = React.memo(({
               accessibilityRole="button"
               accessibilityLabel={inWatchlist ? t('removeFromWatchlistLabel') : t('addToWatchlist')}
             >
+              <WebHitArea slop={4} />
               {inWatchlist ? (
                 <Check size={IconSize.md} color={Colors.primaryText} strokeWidth={3} />
               ) : (
