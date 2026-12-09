@@ -80,7 +80,7 @@ export default function AboutScreen() {
           <View style={s.linkSection}>
             <TouchableOpacity style={s.linkItem} onPress={() => handleOpenLink(APP_URL)}>
               <View style={[s.linkIconBox, { backgroundColor: 'rgba(66,133,244,0.1)' }]}>
-                <Globe size={20} color="#4285F4" />
+                <Globe size={20} color={Colors.brand.google} />
               </View>
               <Text style={s.linkLabel}>Official Website</Text>
               <ExternalLink size={16} color="rgba(255,255,255,0.2)" />

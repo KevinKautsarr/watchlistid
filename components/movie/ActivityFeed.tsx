@@ -32,7 +32,7 @@ const formatTime = (dateString: string, t: (k: any) => string) => {
 };
 
 const getMediaTypeBadge = (mediaType?: string) => {
-  if (mediaType === 'tv') return { label: '📺 Series', color: '#2196F3' };
+  if (mediaType === 'tv') return { label: '📺 Series', color: Colors.info };
   return { label: '🎬 Film', color: Colors.primaryText };
 };
 
@@ -263,7 +263,7 @@ const s = StyleSheet.create({
     gap: Spacing.lg,
   },
   card: {
-    backgroundColor: '#121215',
+    backgroundColor: Colors.surfaceNeutral,
     borderRadius: Radius.lg,
     padding: Spacing.md,
     marginBottom: Spacing.md,
@@ -299,7 +299,7 @@ const s = StyleSheet.create({
   },
   movieRow: {
     flexDirection: 'row',
-    backgroundColor: '#121215',
+    backgroundColor: Colors.surfaceNeutral,
     borderRadius: Radius.lg,
     overflow: 'hidden',
     borderWidth: 1,

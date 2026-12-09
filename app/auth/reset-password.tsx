@@ -186,7 +186,7 @@ export default function ResetPasswordScreen() {
       {success ? (
         // ── SUCCESS STATE ──
         <View style={s.successContainer}>
-          <CheckCircle size={56} color="#22C55E" strokeWidth={2} />
+          <CheckCircle size={56} color={Colors.success} strokeWidth={2} />
           <Text style={s.successTitle} maxFontSizeMultiplier={1.3}>
             {t("successResetTitle")}
           </Text>
@@ -385,7 +385,7 @@ export default function ResetPasswordScreen() {
           >
             <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
               <LinearGradient
-                colors={[Colors.primary, "#C5050F"]}
+                colors={[Colors.primary, Colors.gradient.cta]}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={[s.btn, loading && { opacity: 0.7 }]}
@@ -410,7 +410,7 @@ export default function ResetPasswordScreen() {
       <StatusBar barStyle="light-content" />
 
       <LinearGradient
-        colors={["#050505", "#0c0c0c"]}
+        colors={[Colors.backgroundDeep, Colors.surfaceDark]}
         style={StyleSheet.absoluteFill}
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
@@ -520,12 +520,12 @@ export default function ResetPasswordScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#0a0a0a" },
+  root: { flex: 1, backgroundColor: Colors.background },
   loadingContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
-    backgroundColor: "#0a0a0a",
+    backgroundColor: Colors.background,
   },
   scroll: {
     flexGrow: 1,
@@ -535,7 +535,7 @@ const s = StyleSheet.create({
   },
   scrollDesktop: {
     flexGrow: 1,
-    backgroundColor: "#0a0a0a",
+    backgroundColor: Colors.background,
   },
 
   // Desktop Split Layout
@@ -546,7 +546,7 @@ const s = StyleSheet.create({
   },
   leftSection: {
     flex: 1.2,
-    backgroundColor: "#050505",
+    backgroundColor: Colors.backgroundDeep,
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 60,
@@ -627,7 +627,7 @@ const s = StyleSheet.create({
   orb2: {
     width: 400,
     height: 400,
-    backgroundColor: "#C5050F",
+    backgroundColor: Colors.gradient.cta,
     bottom: -100,
     left: -100,
     ...Platform.select({
@@ -641,7 +641,7 @@ const s = StyleSheet.create({
   },
   rightSection: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
+    backgroundColor: Colors.surfaceDark,
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 40,

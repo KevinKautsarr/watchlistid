@@ -122,7 +122,7 @@ export default function HomeScreen() {
       <View
         style={{
           flex: 1,
-          backgroundColor: "#0A0A0B",
+          backgroundColor: Colors.background,
           justifyContent: "center",
           alignItems: "center",
           gap: 16,
@@ -332,7 +332,7 @@ export default function HomeScreen() {
         type: "row",
         title: t("trendingShows"),
         icon: Flame,
-        iconColor: "#FF6B35",
+        iconColor: Colors.accentOrange,
         data: trendingTV,
         category: "trending-tv",
         mediaType: "tv",
@@ -352,7 +352,7 @@ export default function HomeScreen() {
         type: "row",
         title: t("topRatedMovies"),
         icon: Award,
-        iconColor: "#4CAF50",
+        iconColor: Colors.success,
         data: topRated,
         category: "top-rated-movies",
         mediaType: "movie",
@@ -362,7 +362,7 @@ export default function HomeScreen() {
         type: "row",
         title: t("topRatedShows"),
         icon: Award,
-        iconColor: "#2196F3",
+        iconColor: Colors.info,
         data: topRatedTV,
         category: "top-rated-tv",
         mediaType: "tv",
@@ -450,7 +450,7 @@ export default function HomeScreen() {
           <SectionHeader
             title={t("browseByGenre")}
             Icon={Flame}
-            iconColor="#6C5CE7"
+            iconColor={Colors.accentPurple}
             textColor={Colors.white}
             actionLabel={t("seeAll")}
             onAction={() => router.push("/(tabs)/search")}
@@ -559,14 +559,14 @@ export default function HomeScreen() {
 }
 
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#0A0A0B" },
+  root: { flex: 1, backgroundColor: Colors.background },
   header: {
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: Spacing.xl,
     justifyContent: "space-between",
     paddingBottom: 14,
-    backgroundColor: "#0A0A0B",
+    backgroundColor: Colors.background,
   },
   headerRight: { flexDirection: "row", alignItems: "center", gap: Spacing.md },
   headerIcon: {

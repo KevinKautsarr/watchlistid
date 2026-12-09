@@ -40,16 +40,16 @@ const PosterCard: React.FC<PosterCardProps> = React.memo(({
   const renderStatusBadge = () => {
     if (status === 'not_added') return null;
 
-    let bgColor = '#1565C0';
+    let bgColor: string = Colors.infoDeep;
     let IconComponent: any = Bookmark;
     let fill: string = Colors.white;
 
     if (status === 'watched') {
-      bgColor = '#B71C1C';
+      bgColor = Colors.primaryDark;
       IconComponent = Check;
       fill = 'none';
     } else if (status === 'reviewed') {
-      bgColor = '#F9A825';
+      bgColor = Colors.warning;
       IconComponent = Star;
     }
 
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
   },
   year: {
     fontSize: FontSize.xs,
-    color: '#C5B0B8',
+    color: Colors.text.soft,
     fontWeight: '500',
     marginTop: 2,
   },

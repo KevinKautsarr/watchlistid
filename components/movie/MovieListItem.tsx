@@ -179,7 +179,7 @@ const styles = StyleSheet.create({
   container: { 
     flexDirection: 'row', 
     padding: Spacing.md, 
-    backgroundColor: '#121215',
+    backgroundColor: Colors.surfaceNeutral,
     borderRadius: Radius.lg,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.05)',
@@ -227,7 +227,7 @@ const styles = StyleSheet.create({
   },
   metaText: { 
     fontSize: FontSize.xs, 
-    color: '#C5B0B8',
+    color: Colors.text.soft,
     fontWeight: '500'
   },
   metaDot: { 

@@ -142,7 +142,7 @@ const s = StyleSheet.create({
     width: '100%',
   },
   debugTitle: {
-    color: '#ff4d4d',
+    color: Colors.danger,
     fontSize: FontSize.xs,
     fontWeight: FontWeight.bold,
     marginBottom: 4,

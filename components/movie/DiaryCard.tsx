@@ -158,7 +158,7 @@ const DiaryCard: React.FC<DiaryCardProps> = React.memo(({ log, onDelete, onPress
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: '#121215',
+    backgroundColor: Colors.surfaceNeutral,
     borderRadius: Radius.lg,
     padding: Spacing.md,
     marginBottom: Spacing.md,

@@ -610,7 +610,7 @@ const styles = StyleSheet.create({
 
   // ── Nav groups (the dark capsule containers) ──
   navGroup: {
-    backgroundColor: '#121215',
+    backgroundColor: Colors.surfaceNeutral,
     borderRadius: 16,
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.03)',

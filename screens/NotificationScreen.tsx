@@ -114,7 +114,7 @@ const NotificationScreen: React.FC = () => {
   const renderItem = ({ item }: { item: Notification }) => {
     const isUnread = !item.is_read;
     const Icon = item.type === 'success' ? CheckCircle2 : item.type === 'warning' ? AlertTriangle : Bell;
-    const iconColor = item.type === 'success' ? '#4CAF50' : item.type === 'warning' ? '#FFC107' : Colors.primary;
+    const iconColor = item.type === 'success' ? Colors.success : item.type === 'warning' ? Colors.warning : Colors.primary;
 
     return (
       <TouchableOpacity 

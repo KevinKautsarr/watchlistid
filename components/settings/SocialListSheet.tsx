@@ -307,7 +307,7 @@ const s = StyleSheet.create({
     alignItems: 'center',
   },
   followBtn: {
-    backgroundColor: '#0095F6', // IG Blue
+    backgroundColor: Colors.brand.instagram, // IG Blue
   },
   followingBtn: {
     backgroundColor: 'rgba(255,255,255,0.1)',

@@ -348,8 +348,8 @@ export default function RegisterScreen() {
   };
 
   const getBorderColor = (anim: Animated.Value, status?: UsernameStatus) => {
-    if (status === "available") return "#22c55e";
-    if (status === "taken" || status === "invalid") return "#ef4444";
+    if (status === "available") return Colors.success;
+    if (status === "taken" || status === "invalid") return Colors.danger;
     return anim.interpolate({
       inputRange: [0, 1],
       outputRange: ["rgba(255,255,255,0.08)", Colors.primary],
@@ -361,7 +361,7 @@ export default function RegisterScreen() {
     return (
       <SafeAreaView style={s.root} edges={["top", "bottom"]}>
         <LinearGradient
-          colors={["#050505", '#0c0c0c']}
+          colors={[Colors.backgroundDeep, Colors.surfaceDark]}
           style={StyleSheet.absoluteFill}
         />
         <View style={s.successWrap}>
@@ -404,9 +404,9 @@ export default function RegisterScreen() {
     if (usernameStatus === "available") {
       return (
         <View style={s.hintRow}>
-          <CheckCircle2 size={13} color="#22c55e" strokeWidth={2.5} />
+          <CheckCircle2 size={13} color={Colors.success} strokeWidth={2.5} />
           <Text
-            style={[s.hintText, { color: "#22c55e" }]}
+            style={[s.hintText, { color: Colors.success }]}
             maxFontSizeMultiplier={1.3}
           >
             {usernameHint}
@@ -416,9 +416,9 @@ export default function RegisterScreen() {
     }
     return (
       <View style={s.hintRow}>
-        <XCircle size={13} color="#ef4444" strokeWidth={2.5} />
+        <XCircle size={13} color={Colors.danger} strokeWidth={2.5} />
         <Text
-          style={[s.hintText, { color: "#ef4444" }]}
+          style={[s.hintText, { color: Colors.danger }]}
           maxFontSizeMultiplier={1.3}
         >
           {usernameHint}
@@ -619,7 +619,7 @@ export default function RegisterScreen() {
       >
         <Animated.View style={{ transform: [{ scale: buttonScale }] }}>
           <LinearGradient
-            colors={[Colors.primary, "#C5050F"]}
+            colors={[Colors.primary, Colors.gradient.cta]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 0 }}
             style={[s.btn, (loading || googleLoading) && { opacity: 0.7 }]}
@@ -693,7 +693,7 @@ export default function RegisterScreen() {
       <StatusBar barStyle="light-content" />
 
       <LinearGradient
-        colors={["#050505", "#0c0c0c"]}
+        colors={[Colors.backgroundDeep, Colors.surfaceDark]}
         style={StyleSheet.absoluteFill}
         start={{ x: 0, y: 0 }}
         end={{ x: 0, y: 1 }}
@@ -835,7 +835,7 @@ export default function RegisterScreen() {
 
 // ─── Styles ───────────────────────────────────────────────────────────────────
 const s = StyleSheet.create({
-  root: { flex: 1, backgroundColor: "#0a0a0a" },
+  root: { flex: 1, backgroundColor: Colors.background },
   scroll: {
     flexGrow: 1,
     justifyContent: "center",
@@ -844,7 +844,7 @@ const s = StyleSheet.create({
   },
   scrollDesktop: {
     flexGrow: 1,
-    backgroundColor: "#0a0a0a",
+    backgroundColor: Colors.background,
   },
 
   // ── Desktop Layout ──────────────────────────────────────────
@@ -855,7 +855,7 @@ const s = StyleSheet.create({
   },
   leftSection: {
     flex: 1.2,
-    backgroundColor: "#050505",
+    backgroundColor: Colors.backgroundDeep,
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 60,
@@ -941,7 +941,7 @@ const s = StyleSheet.create({
   orb2: {
     width: 400,
     height: 400,
-    backgroundColor: "#C5050F",
+    backgroundColor: Colors.gradient.cta,
     bottom: -100,
     left: -100,
     ...Platform.select({
@@ -959,7 +959,7 @@ const s = StyleSheet.create({
 
   rightSection: {
     flex: 1,
-    backgroundColor: "#0c0c0c",
+    backgroundColor: Colors.surfaceDark,
     justifyContent: "center",
     alignItems: "center",
     paddingHorizontal: 40,

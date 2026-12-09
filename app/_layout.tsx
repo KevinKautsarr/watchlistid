@@ -348,7 +348,7 @@ function RootLayoutNav() {
               {
                 transform: [{ translateX: collapsed ? 72 - 13 : 240 - 13 }],
                 transition: 'transform 0.18s cubic-bezier(0.4, 0, 0.2, 1)',
-                backgroundColor: hovered ? Colors.primary : '#121215',
+                backgroundColor: hovered ? Colors.primary : Colors.surfaceNeutral,
                 borderColor: hovered ? Colors.primary : 'rgba(255,255,255,0.06)',
               } as any,
               cursorPointer,

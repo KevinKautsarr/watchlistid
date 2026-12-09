@@ -14,6 +14,7 @@ export const Colors = {
     start: '#E01E37',  // Scarlet Rush — brightest
     mid:   '#C71F37',  // Intense Cherry
     end:   '#641220',  // Night Bordeaux — darkest
+    cta:   '#C5050F',  // Deeper red — end stop for primary button gradients
   },
 
   // === BACKGROUNDS ===
@@ -21,6 +22,14 @@ export const Colors = {
   surface:         '#141014',  // Slightly warm dark — cards
   surfaceElevated: '#1E1218',  // Elevated cards — bordeaux tint
   surfaceBorder:   '#2A1520',  // Border with red undertone
+  backgroundDeep:  '#050505',  // Deepest neutral — auth screen gradient start
+  surfaceDark:     '#0C0C0C',  // Auth cards / gradient end
+  surfaceNeutral:  '#121215',  // Neutral card surface (list items, feed, sidebar)
+  shimmer: {
+    base:      '#161622',
+    mid:       '#1E1E30',
+    highlight: '#242438',
+  },
   dark:            '#000000',
   white:           '#FFFFFF',
 
@@ -28,6 +37,7 @@ export const Colors = {
   text: {
     primary:   '#F5F0F1',  // Warm white
     secondary: '#A89098',  // Muted rose-gray
+    soft:      '#C5B0B8',  // Lighter rose-gray for supporting text on posters/cards
     inverse:   '#0A0A0B',
     accent:    '#F0495F',  // Brand red tuned for text/icons on dark (>=4.5:1 on all surfaces)
   },
@@ -38,6 +48,10 @@ export const Colors = {
   accent:      '#C71F37',  // Brand red — action CTAs (Save/Share, active pill)
   primaryText: '#F0495F',  // Brand red for text and icons on dark surfaces (fills keep `primary`)
   secondary:   '#1E1218',  // surfaceElevated used as secondary bg
+  info:        '#2196F3',  // Informational / TV series
+  infoDeep:    '#1565C0',  // Watchlist status badge
+  accentOrange:'#FF6B35',  // Trending highlight
+  accentPurple:'#6C5CE7',  // Discovery highlight
   success:     '#22C55E',
   warning:     '#F59E0B',
   danger:      '#FF7A6B',  // Errors / destructive: coral, distinct from brand crimson, >=4.5:1 on dark surfaces
@@ -77,6 +91,11 @@ export const Colors = {
     light50: 'rgba(255,255,255,0.5)',
     light60: 'rgba(255,255,255,0.6)',
     light85: 'rgba(255,255,255,0.85)',
+  },
+  // Third-party brand colors (not part of the WatchlistID palette)
+  brand: {
+    google:    '#4285F4',
+    instagram: '#0095F6',
   },
   shadow: {
     color: '#000000',
